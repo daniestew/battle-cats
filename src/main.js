@@ -10,7 +10,6 @@ window.addEventListener('DOMContentLoaded', () => {
     const leveled = PlayerProfile.addXp(xpEarned);
     PlayerProfile.addCoins(coinsEarned);
     window._game.ui.showOverlay(winner, score, xpEarned, coinsEarned);
-    if (leveled) setTimeout(() => alert(`🎉 Level up! You are now level ${PlayerProfile.data.level}!`), 300);
   };
 
   window.addEventListener('resize', () => window._game.resize());
