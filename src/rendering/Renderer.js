@@ -22,6 +22,7 @@ class Renderer {
   _drawBackground(level, cw, ch) {
     const groundY = ch * GAME_CONSTANTS.GROUND_Y_RATIO;
 
+    if (level === 'Minecraft World') { this._drawMinecraftBackground(cw, ch, groundY); return; }
     this._drawSky(level, cw, groundY);
     if (level === 'Galaxy Jump Alicante' || level === 'X Jump Alicante') this._drawStars(cw, groundY);
     if (level === 'X Jump Alicante') this._drawNeonGrid(cw, groundY);
@@ -31,6 +32,7 @@ class Renderer {
 
   _drawSky(level, cw, groundY) {
     const { ctx } = this;
+    if (level === 'Minecraft World') { this._drawMinecraftSky(cw, groundY); return; }
     const skyColors = {
       'Newton College Elche':  ['#87ceeb', '#c9e8f5'],
       'Alicante':              ['#ff7e5f', '#feb47b'],
@@ -121,6 +123,83 @@ class Renderer {
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  _drawMinecraftBackground(cw, ch, groundY) {
+    const { ctx } = this;
+    const B = 16; // block size in pixels
+
+    // Sky — flat Minecraft blue
+    ctx.fillStyle = '#7ec0e8';
+    ctx.fillRect(0, 0, cw, groundY);
+
+    // Pixel clouds
+    ctx.fillStyle = '#ffffff';
+    const clouds = [[0.15, 0.12], [0.45, 0.08], [0.72, 0.15], [0.88, 0.06]];
+    clouds.forEach(([fx, fy]) => {
+      const cx = Math.floor(fx * cw / B) * B;
+      const cy = Math.floor(fy * groundY / B) * B;
+      [[0,0],[B,0],[2*B,0],[B,-B],[0,-B]].forEach(([dx,dy]) => ctx.fillRect(cx+dx, cy+dy, B, B));
+    });
+
+    // Pixel sun — yellow square
+    const sx = Math.floor(cw * 0.82 / B) * B;
+    const sy = Math.floor(ch * 0.08 / B) * B;
+    ctx.fillStyle = '#ffff00';
+    ctx.fillRect(sx, sy, B * 3, B * 3);
+    ctx.fillStyle = '#ffff55';
+    ctx.fillRect(sx + 2, sy + 2, B * 3 - 4, B * 3 - 4);
+
+    // Ground — rows of dirt/grass blocks
+    const grassRow = Math.floor(groundY / B) * B;
+    const cols = Math.ceil(cw / B);
+    for (let c = 0; c < cols; c++) {
+      // Grass block top
+      ctx.fillStyle = c % 3 === 0 ? '#5a9e2a' : '#5db832';
+      ctx.fillRect(c * B, grassRow, B, B);
+      ctx.strokeStyle = '#3d7a1a';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(c * B, grassRow, B, B);
+      // Dirt layer 1
+      ctx.fillStyle = c % 2 === 0 ? '#8b5e3c' : '#7a5230';
+      ctx.fillRect(c * B, grassRow + B, B, B);
+      ctx.strokeStyle = '#5a3a1a';
+      ctx.strokeRect(c * B, grassRow + B, B, B);
+      // Dirt layer 2
+      ctx.fillStyle = c % 3 === 1 ? '#7a5230' : '#8b5e3c';
+      ctx.fillRect(c * B, grassRow + B * 2, B, B);
+      ctx.strokeStyle = '#5a3a1a';
+      ctx.strokeRect(c * B, grassRow + B * 2, B, B);
+    }
+
+    // Stone fill below
+    ctx.fillStyle = '#888888';
+    ctx.fillRect(0, grassRow + B * 3, cw, ch - (grassRow + B * 3));
+    for (let c = 0; c < cols; c++) {
+      ctx.strokeStyle = '#666666';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(c * B, grassRow + B * 3, B, B);
+    }
+
+    // Pixel trees in the background (decorative, distant)
+    [[0.05], [0.25], [0.55], [0.78], [0.92]].forEach(([fx]) => {
+      const tx = Math.floor(fx * cw / B) * B;
+      const ty = grassRow - B * 4;
+      // Trunk
+      ctx.fillStyle = '#6b3e1e';
+      ctx.fillRect(tx + B, ty + B * 2, B, B * 2);
+      // Leaves
+      ctx.fillStyle = '#2d7a1a';
+      [[0,0],[B,0],[2*B,0],[0,B],[2*B,B],[B,-B]].forEach(([dx,dy]) => ctx.fillRect(tx+dx, ty+dy, B, B));
+      ctx.fillStyle = '#3a9a22';
+      ctx.fillRect(tx + B, ty + B, B, B);
+    });
+  }
+
+  _drawMinecraftSky(cw, groundY) {
+    const { ctx } = this;
+    ctx.fillStyle = '#7ec0e8';
+    ctx.fillRect(0, 0, cw, groundY);
   }
 
   _drawGround(level, cw, ch, groundY) {

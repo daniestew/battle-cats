@@ -51,6 +51,7 @@ const DIFFICULTY_SETTINGS = {
   medium: { spawnInterval: 2.2, hpMult: 1.2, damageMult: 1.1, energyRate: 5, baseHp: 800,  bruteChance: 0.15, titanChance: 0.05 },
   hard:   { spawnInterval: 1.5, hpMult: 1.8, damageMult: 1.6, energyRate: 4, baseHp: 1200, bruteChance: 0.25, titanChance: 0.15 },
   extreme: { spawnInterval: 2.5, hpMult: 0.7, damageMult: 0.6, energyRate: 10, baseHp: 800, bruteChance: 0.05, titanChance: 0.01 },
+  noder:   { spawnInterval: 1.8, hpMult: 1.5, damageMult: 1.3, energyRate: 5, baseHp: 1000, bruteChance: 0.20, titanChance: 0.08 },
 };
 
 const GAME_CONSTANTS = {
