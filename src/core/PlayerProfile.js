@@ -1,23 +1,45 @@
-const STORAGE_KEY   = 'battlecats_profile';
-const XP_PER_LEVEL  = 150;
+const STORAGE_KEY        = 'battlecats_profile';
+const STORAGE_KEY_BACKUP = 'battlecats_profile_bak';
+const XP_PER_LEVEL       = 150;
 
 const PlayerProfile = {
   data: null,
 
   load() {
-    try {
-      const raw  = localStorage.getItem(STORAGE_KEY);
-      this.data  = raw ? JSON.parse(raw) : this._defaults();
-    } catch (_) {
-      this.data = this._defaults();
-    }
+    // Try primary, then backup, then defaults
+    this.data = this._tryLoad(STORAGE_KEY)
+              || this._tryLoad(STORAGE_KEY_BACKUP)
+              || this._defaults();
+
+    // Migrations
     if (!this.data.unlockedCats) this.data.unlockedCats = ['basic', 'laser', 'tank', 'rocket'];
     if (!this.data.loadout)      this.data.loadout = this.data.unlockedCats.slice(0, 5);
+
+    this.save(); // Immediately write both slots so backup is in sync
     return this;
   },
 
+  _tryLoad(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      // Basic sanity check — must have xp and coins
+      if (typeof d.xp !== 'number' || typeof d.coins !== 'number') return null;
+      return d;
+    } catch (_) {
+      return null;
+    }
+  },
+
   save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+    const json = JSON.stringify({ ...this.data, _savedAt: Date.now() });
+    try { localStorage.setItem(STORAGE_KEY,        json); } catch (_) {}
+    try { localStorage.setItem(STORAGE_KEY_BACKUP, json); } catch (_) {}
+    // Also mirror to sessionStorage so a hard-refresh within the same tab can recover
+    try { sessionStorage.setItem(STORAGE_KEY,      json); } catch (_) {}
+    // Notify the UI
+    try { window.dispatchEvent(new CustomEvent('profileSaved')); } catch (_) {}
     return this;
   },
 
@@ -27,6 +49,7 @@ const PlayerProfile = {
       level:        1,
       coins:        0,
       unlockedCats: ['basic', 'laser', 'tank', 'rocket'],
+      loadout:      ['basic', 'laser', 'tank', 'rocket'],
     };
   },
 
@@ -88,10 +111,10 @@ const PlayerProfile = {
 
   toggleLoadout(catId) {
     if (this.isInLoadout(catId)) {
-      if (this.data.loadout.length <= 1) return false; // must keep at least 1
+      if (this.data.loadout.length <= 1) return false;
       this.data.loadout = this.data.loadout.filter(id => id !== catId);
     } else {
-      if (this.data.loadout.length >= 5) return false; // squad is full
+      if (this.data.loadout.length >= 5) return false;
       this.data.loadout.push(catId);
     }
     this.save();

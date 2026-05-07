@@ -14,6 +14,21 @@ window.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('resize', () => window._game.resize());
 
+  // ── Auto-save on tab switch or close ─────────────────────────
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') PlayerProfile.save();
+  });
+  window.addEventListener('beforeunload', () => PlayerProfile.save());
+
+  // ── "Saved ✓" indicator ───────────────────────────────────────
+  window.addEventListener('profileSaved', () => {
+    const el = document.getElementById('save-indicator');
+    if (!el) return;
+    el.classList.remove('fade');
+    void el.offsetWidth; // force reflow to restart animation
+    el.classList.add('fade');
+  });
+
   showLocationSelect();
 });
 
