@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daniel's Battle Cats</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #1a1a2e;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* ── Screens ── */
+    .screen { display: none; width: 100vw; height: 100vh; }
+    .screen.active { display: flex; }
+
+    /* ── Profile bar (location + market screens) ── */
+    #profile-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      display: flex; align-items: center; gap: 16px;
+      padding: 8px 20px;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      height: 48px;
+    }
+    #profile-bar .lv { font-weight: bold; color: #ffd700; font-size: 1rem; white-space: nowrap; }
+    #xp-bar-outer {
+      width: 140px; height: 10px; background: #333;
+      border-radius: 5px; overflow: hidden;
+    }
+    #xp-bar-inner { height: 100%; background: linear-gradient(90deg,#9b59b6,#e94560); border-radius: 5px; transition: width 0.4s; }
+    #xp-label     { font-size: 0.75rem; color: #bbb; white-space: nowrap; }
+    #profile-coins { font-size: 1rem; color: #ffd700; margin-left: auto; white-space: nowrap; }
+    #btn-market {
+      padding: 5px 16px; background: linear-gradient(90deg,#9b59b6,#6c3483);
+      border: none; color: white; border-radius: 8px; cursor: pointer;
+      font-size: 0.9rem; font-weight: bold; white-space: nowrap;
+    }
+    #btn-market:hover { opacity: 0.85; }
+
+    /* ── Location Select ── */
+    #screen-location {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 48px;
+      background: radial-gradient(ellipse at center, #16213e 0%, #0f3460 60%, #533483 100%);
+    }
+    #screen-location h1 {
+      font-size: 3rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 0 20px #e94560;
+      letter-spacing: 4px;
+    }
+    #screen-location p.subtitle {
+      color: #aaa;
+      margin-bottom: 2.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* ── Market Screen ── */
+    #screen-market {
+      flex-direction: column;
+      padding-top: 48px;
+      background: radial-gradient(ellipse at center, #16213e 0%, #0f3460 60%, #1a0a2e 100%);
+      overflow-y: auto;
+    }
+    .market-header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px 32px 8px;
+    }
+    .market-header h2 { font-size: 1.8rem; color: #e94560; }
+    #btn-back-market {
+      padding: 6px 18px; background: #333; border: none;
+      color: white; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    }
+    .market-grid {
+      display: flex; flex-wrap: wrap; gap: 24px;
+      padding: 24px 32px;
+      justify-content: center;
+    }
+    .market-card {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 16px; padding: 24px 28px;
+      text-align: center; min-width: 200px; max-width: 240px;
+    }
+    .market-card canvas { display: block; margin: 0 auto 10px; }
+    .market-card .mcat-name  { font-size: 1.1rem; font-weight: bold; margin-bottom: 6px; }
+    .market-card .mcat-stats { font-size: 0.78rem; color: #aaa; margin-bottom: 12px; line-height: 1.6; }
+    .market-card .mcat-price { font-size: 1rem; color: #ffd700; margin-bottom: 12px; }
+    .btn-buy {
+      padding: 8px 24px; border: none; border-radius: 8px;
+      cursor: pointer; font-weight: bold; font-size: 0.9rem;
+      background: linear-gradient(90deg,#e94560,#c0392b); color: white;
+      transition: opacity 0.15s;
+    }
+    .btn-buy:hover:not(:disabled) { opacity: 0.85; }
+    .btn-buy:disabled { background: #444; color: #777; cursor: not-allowed; }
+    .btn-buy.owned    { background: #27ae60; cursor: default; }
+
+    .location-cards { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+
+    .location-card {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      min-width: 200px;
+    }
+    .location-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      border-color: #e94560;
+      background: rgba(233,69,96,0.15);
+    }
+    .location-card .icon  { font-size: 3rem; margin-bottom: 0.5rem; }
+    .location-card .name  { font-size: 1.2rem; font-weight: bold; }
+    .location-card .desc  { font-size: 0.85rem; color: #bbb; margin-top: 0.3rem; }
+    .location-card .badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    .badge.easy   { background: #27ae60; }
+    .badge.medium { background: #e67e22; }
+    .badge.hard    { background: #e74c3c; }
+    .badge.extreme { background: linear-gradient(90deg, #cc00ff, #ff0044); }
+
+    /* ── Game Screen ── */
+    #screen-game { flex-direction: column; background: #1a1a2e; }
+
+    /* Top bar */
+    #topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: rgba(0,0,0,0.4);
+      border-bottom: 2px solid #333;
+      height: 52px;
+    }
+    #topbar .location-name { font-size: 1.1rem; font-weight: bold; color: #e94560; }
+    #energy-wrap { display: flex; align-items: center; gap: 8px; }
+    #energy-wrap span { font-size: 0.9rem; color: #ffd700; }
+    #energy-bar-outer {
+      width: 160px; height: 16px;
+      background: #333; border-radius: 8px; overflow: hidden;
+    }
+    #energy-bar-inner {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, #ffd700, #ff9900);
+      border-radius: 8px; transition: width 0.2s;
+    }
+    #energy-label { font-size: 0.85rem; color: #ffd700; min-width: 56px; }
+    #score-display { font-size: 1rem; color: #7fdbff; }
+    #btn-quit {
+      padding: 4px 14px; background: #c0392b;
+      border: none; color: white; border-radius: 6px;
+      cursor: pointer; font-size: 0.85rem;
+    }
+
+    /* HP row */
+    #base-hp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 16px;
+      background: rgba(0,0,0,0.3);
+      height: 38px;
+    }
+    .base-hp-wrap { display: flex; align-items: center; gap: 8px; width: 260px; }
+    .base-hp-wrap.enemy { flex-direction: row-reverse; }
+    .base-hp-label { font-size: 0.8rem; color: #aaa; white-space: nowrap; }
+    .base-hp-outer { flex: 1; height: 14px; background: #333; border-radius: 7px; overflow: hidden; }
+    .base-hp-inner { height: 100%; border-radius: 7px; transition: width 0.3s; }
+    #player-hp-bar .base-hp-inner { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+    #enemy-hp-bar  .base-hp-inner { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+    #mid-label { font-size: 0.9rem; color: #777; }
+
+    #game-canvas { flex: 1; display: block; width: 100%; }
+
+    /* Bottom bar */
+    #bottombar {
+      height: 110px;
+      background: rgba(0,0,0,0.5);
+      border-top: 2px solid #333;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      overflow-x: auto;
+    }
+    .cat-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px; padding: 8px 14px; cursor: pointer;
+      transition: all 0.15s; min-width: 80px; color: white;
+      font-size: 0.8rem; position: relative;
+    }
+    .cat-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,0.18);
+      border-color: #7fdbff;
+      transform: translateY(-3px);
+    }
+    .cat-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .cat-btn .cat-icon { font-size: 2rem; }
+    .cat-btn .cat-cost { color: #ffd700; font-weight: bold; }
+    .cat-btn .cat-cd {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.6); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: bold; color: white;
+    }
+    .cat-btn .cat-cd.hidden { display: none; }
+
+    /* Overlay */
+    #overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      align-items: center; justify-content: center;
+      z-index: 100; flex-direction: column; gap: 20px;
+    }
+    #overlay.active { display: flex; }
+    #overlay h2 { font-size: 3.5rem; text-shadow: 0 0 30px currentColor; }
+    #overlay h2.win  { color: #2ecc71; }
+    #overlay h2.lose { color: #e74c3c; }
+    #overlay p { font-size: 1.2rem; color: #ccc; }
+    #overlay button {
+      padding: 12px 32px; font-size: 1.1rem;
+      border: none; border-radius: 8px; cursor: pointer;
+      background: #e94560; color: white; font-weight: bold;
+      transition: transform 0.1s;
+    }
+    #overlay button:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body>
+
+<!-- ── Profile Bar (always visible on menu screens) ── -->
+<div id="profile-bar" style="display:none">
+  <span class="lv">Lv.<span id="profile-level">1</span></span>
+  <div id="xp-bar-outer"><div id="xp-bar-inner" style="width:0%"></div></div>
+  <span id="xp-label">0 / 150 XP</span>
+  <span id="profile-coins">🪙 0</span>
+  <button id="btn-market" onclick="showMarket()">🛒 Market</button>
+</div>
+
+<!-- ── Market Screen ── -->
+<div id="screen-market" class="screen">
+  <div class="market-header">
+    <button id="btn-back-market" onclick="showLocationSelect()">← Back</button>
+    <h2>🛒 Cat Market</h2>
+  </div>
+  <div class="market-grid" id="market-grid"></div>
+</div>
+
+<!-- ── Location Select ── -->
+<div id="screen-location" class="screen active">
+  <h1>⚔ BATTLE CATS</h1>
+  <p class="subtitle">Choose your battlefield, Daniel!</p>
+  <div class="location-cards">
+    <div class="location-card" onclick="startGame('Newton College Elche', 'easy')">
+      <div class="icon">🏫</div>
+      <div class="name">Newton College Elche</div>
+      <div class="desc">A peaceful school turned battleground.<br>Easy enemies await.</div>
+      <span class="badge easy">EASY</span>
+    </div>
+    <div class="location-card" onclick="startGame('Alicante', 'medium')">
+      <div class="icon">🏖️</div>
+      <div class="name">Alicante</div>
+      <div class="desc">Sunny city, fierce fighters.<br>Hammer bosses patrol the coast.</div>
+      <span class="badge medium">MEDIUM</span>
+    </div>
+    <div class="location-card" onclick="startGame('Galaxy Jump Alicante', 'hard')">
+      <div class="icon">🚀</div>
+      <div class="name">Galaxy Jump Alicante</div>
+      <div class="desc">Out-of-this-world challenge.<br>Massive hammer titans!</div>
+      <span class="badge hard">HARD</span>
+    </div>
+    <div class="location-card" onclick="startGame('X Jump Alicante', 'extreme')">
+      <div class="icon">💀</div>
+      <div class="name">X Jump Alicante</div>
+      <div class="desc">No mercy. Titans flood the field.<br>Only the best survive.</div>
+      <span class="badge extreme">EXTREME</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Game Screen ── -->
+<div id="screen-game" class="screen">
+  <div id="topbar">
+    <div class="location-name" id="location-label"></div>
+    <div id="energy-wrap">
+      <span>⚡ Energy</span>
+      <div id="energy-bar-outer"><div id="energy-bar-inner"></div></div>
+      <span id="energy-label">100 / 100</span>
+    </div>
+    <div id="score-display">Score: 0</div>
+    <button id="btn-quit" onclick="quitToMenu()">Quit</button>
+  </div>
+
+  <div id="base-hp-row">
+    <div class="base-hp-wrap" id="player-hp-bar">
+      <span class="base-hp-label">YOUR BASE 🏠</span>
+      <div class="base-hp-outer"><div class="base-hp-inner" id="player-hp-inner" style="width:100%"></div></div>
+    </div>
+    <span id="mid-label">VS</span>
+    <div class="base-hp-wrap enemy" id="enemy-hp-bar">
+      <span class="base-hp-label">ENEMY BASE 🏚️</span>
+      <div class="base-hp-outer"><div class="base-hp-inner" id="enemy-hp-inner" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <canvas id="game-canvas"></canvas>
+  <div id="bottombar"></div>
+</div>
+
+<!-- ── Win / Lose Overlay ── -->
+<div id="overlay">
+  <h2 id="overlay-title"></h2>
+  <p  id="overlay-msg"></p>
+  <p  id="overlay-rewards" style="font-size:1rem;color:#ffd700;"></p>
+  <button onclick="quitToMenu()">Back to Map</button>
+</div>
+
+<!-- Load order: config → core → systems → rendering → ui → game → main -->
+<script src="src/config/index.js"></script>
+<script src="src/core/PlayerProfile.js"></script>
+<script src="src/core/Unit.js"></script>
+<script src="src/core/Effect.js"></script>
+<script src="src/core/GameState.js"></script>
+<script src="src/systems/EnergySystem.js"></script>
+<script src="src/systems/SpawnSystem.js"></script>
+<script src="src/systems/MovementSystem.js"></script>
+<script src="src/systems/CombatSystem.js"></script>
+<script src="src/rendering/Renderer.js"></script>
+<script src="src/ui/UIManager.js"></script>
+<script src="src/Game.js"></script>
+<script src="src/main.js"></script>
+
+</body>
+</html>
