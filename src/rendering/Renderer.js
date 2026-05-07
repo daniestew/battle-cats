@@ -205,6 +205,7 @@ class Renderer {
     else if (unit.type.drawFn === 'supersonicCat') this._drawSupersonicCat(unit, size);
     else if (unit.type.drawFn === 'mbapeCat')      this._drawMbapeCat(unit, size);
     else if (unit.type.drawFn === 'zombieCat')     this._drawZombieCat(unit, size);
+    else if (unit.type.drawFn === 'crazedCat')     this._drawCrazedCat(unit, size);
     else                                           this._drawGenericUnit(unit, size);
 
     if (unit.hammerSwing > 0) this._drawHammerSwing(unit, size);
@@ -719,6 +720,102 @@ class Renderer {
       ctx.strokeStyle = 'rgba(74,170,74,0.5)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowBlur = 0;
+    }
+
+    ctx.restore();
+  }
+
+  // ── Crazed Cat ───────────────────────────────────────────────
+
+  _drawCrazedCat(unit, size) {
+    const { ctx } = this;
+    const cx    = unit.x;
+    const cy    = unit.y - size;
+    const r     = size * 0.95;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+
+    ctx.save();
+
+    // Ears
+    ctx.fillStyle   = flash ? '#ddd' : '#ffffff';
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2.5;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + side * r * 0.3,  cy - r * 0.75);
+      ctx.lineTo(cx + side * r * 0.65, cy - r * 1.4);
+      ctx.lineTo(cx + side * r * 0.78, cy - r * 0.65);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Loop handle on top
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy - r * 1.08, r * 0.27, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Body
+    ctx.fillStyle   = flash ? '#eee' : '#ffffff';
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Eyes
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath(); ctx.arc(cx - r * 0.27, cy - r * 0.08, r * 0.1,  0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + r * 0.27, cy - r * 0.08, r * 0.1,  0, Math.PI * 2); ctx.fill();
+
+    // Open mouth
+    ctx.fillStyle   = '#1a1a1a';
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy + r * 0.22, r * 0.28, 0, Math.PI);
+    ctx.fill();
+    // Teeth
+    ctx.fillStyle = flash ? '#eee' : '#ffffff';
+    for (let i = 0; i < 3; i++) {
+      const tx = cx - r * 0.18 + i * r * 0.18;
+      ctx.beginPath();
+      ctx.arc(tx, cy + r * 0.22, r * 0.08, Math.PI, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Stubby arms
+    ctx.fillStyle   = flash ? '#eee' : '#ffffff';
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(cx + side * r * 1.08, cy + r * 0.08, r * 0.22, r * 0.17, side * 0.3, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Claws
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + side * (r * 1.08 + r * 0.18), cy + r * 0.08 + i * r * 0.1);
+        ctx.lineTo(cx + side * (r * 1.08 + r * 0.3),  cy + r * 0.08 + i * r * 0.1 - 2);
+        ctx.stroke();
+      }
+    }
+
+    // Feet spikes
+    const spikeY = cy + r * 0.92;
+    ctx.fillStyle   = flash ? '#eee' : '#ffffff';
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      const sx = cx - r * 0.5 + (r * 1.0 / 3) * i;
+      ctx.beginPath();
+      ctx.moveTo(sx - 5, spikeY);
+      ctx.lineTo(sx,     spikeY + 12);
+      ctx.lineTo(sx + 5, spikeY);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Orange glow
+    if (unit.side === 'player' && !flash) {
+      ctx.shadowBlur  = 12; ctx.shadowColor = '#ff6600';
+      ctx.strokeStyle = 'rgba(255,100,0,0.4)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur  = 0;
     }
 
     ctx.restore();

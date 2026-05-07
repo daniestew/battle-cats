@@ -7,6 +7,7 @@ const CAT_TYPES = [
   { id: 'supersonic', name: 'Supersonic',  icon: '⚡', cost: 35, cooldown: 1.2, hp: 50,  speed: 130, damage: 40, range: 320, attackType: 'laser', color: '#00ffff', drawFn: 'supersonicCat', marketPrice: 250 },
   { id: 'mbappe',  name: 'Mbapé Cat',  icon: '⚽', cost: 30, cooldown: 1.0, hp: 90,  speed: 160, damage: 35, range: 0, attackType: 'melee', color: '#1a237e', drawFn: 'mbapeCat',  marketPrice: 200 },
   { id: 'zombie',  name: 'Zombie Cat', icon: '🧟', cost: 30, cooldown: 3.5, hp: 350, speed: 22,  damage: 50, range: 0, attackType: 'melee', color: '#4a7a4a', drawFn: 'zombieCat', marketPrice: 300 },
+  { id: 'crazed',  name: 'Crazed Cat', icon: '😹', cost: 25, cooldown: 2.0, hp: 180, speed: 50,  damage: 35, range: 0, attackType: 'melee', color: '#ff6600', drawFn: 'crazedCat', marketPrice: 350 },
 ];
 
 const ENEMY_TYPES = [

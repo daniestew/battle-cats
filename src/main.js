@@ -193,5 +193,6 @@ function _drawCatPreview(canvas, cat) {
   else if (cat.drawFn === 'supersonicCat') renderer._drawSupersonicCat(fakeUnit, size);
   else if (cat.drawFn === 'mbapeCat')      renderer._drawMbapeCat(fakeUnit, size);
   else if (cat.drawFn === 'zombieCat')     renderer._drawZombieCat(fakeUnit, size);
+  else if (cat.drawFn === 'crazedCat')     renderer._drawCrazedCat(fakeUnit, size);
   else                                     renderer._drawGenericUnit(fakeUnit, size);
 }
