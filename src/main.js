@@ -186,7 +186,10 @@ function _drawCatPreview(canvas, cat) {
     attacking:    false,
     hammerSwing:  0,
   };
-  const size = 36;
+  // Alien cat is 2.7x taller — use smaller size and lower anchor so it fits the preview canvas
+  const size = cat.drawFn === 'alienCat' ? 24 : 36;
+  if (cat.drawFn === 'alienCat') fakeUnit.y = 108;
+
   renderer._drawShadow(fakeUnit.x, fakeUnit.y, size);
   if      (cat.drawFn === 'whiteCat')      renderer._drawWhiteCat(fakeUnit, size);
   else if (cat.drawFn === 'marioCat')      renderer._drawMarioCat(fakeUnit, size);
@@ -194,5 +197,6 @@ function _drawCatPreview(canvas, cat) {
   else if (cat.drawFn === 'mbapeCat')      renderer._drawMbapeCat(fakeUnit, size);
   else if (cat.drawFn === 'zombieCat')     renderer._drawZombieCat(fakeUnit, size);
   else if (cat.drawFn === 'crazedCat')     renderer._drawCrazedCat(fakeUnit, size);
+  else if (cat.drawFn === 'alienCat')      renderer._drawAlienCat(fakeUnit, size);
   else                                     renderer._drawGenericUnit(fakeUnit, size);
 }

@@ -206,6 +206,7 @@ class Renderer {
     else if (unit.type.drawFn === 'mbapeCat')      this._drawMbapeCat(unit, size);
     else if (unit.type.drawFn === 'zombieCat')     this._drawZombieCat(unit, size);
     else if (unit.type.drawFn === 'crazedCat')     this._drawCrazedCat(unit, size);
+    else if (unit.type.drawFn === 'alienCat')      this._drawAlienCat(unit, size);
     else                                           this._drawGenericUnit(unit, size);
 
     if (unit.hammerSwing > 0) this._drawHammerSwing(unit, size);
@@ -719,6 +720,100 @@ class Renderer {
       ctx.shadowBlur  = 10; ctx.shadowColor = '#00ff44';
       ctx.strokeStyle = 'rgba(74,170,74,0.5)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+
+    ctx.restore();
+  }
+
+  // ── Alien Cat ────────────────────────────────────────────────
+
+  _drawAlienCat(unit, size) {
+    const { ctx } = this;
+    const cx    = unit.x;
+    const cy    = unit.y;           // feet anchor
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+
+    const skin  = flash ? '#ddd' : '#e8d8ff';
+    const dark  = flash ? '#aaa' : '#b090e0';
+
+    ctx.save();
+
+    if (!flash) { ctx.shadowBlur = 16; ctx.shadowColor = '#cc88ff'; }
+
+    // ── Legs ──
+    ctx.strokeStyle = dark; ctx.lineWidth = size * 0.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.14, cy - size * 0.82); ctx.lineTo(cx - size * 0.2, cy - size * 0.08); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.14, cy - size * 0.82); ctx.lineTo(cx + size * 0.2, cy - size * 0.08); ctx.stroke();
+    // Feet
+    ctx.lineWidth = size * 0.15;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.2,  cy - size * 0.08); ctx.lineTo(cx - size * 0.42, cy - size * 0.02); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.2,  cy - size * 0.08); ctx.lineTo(cx + size * 0.42, cy - size * 0.02); ctx.stroke();
+
+    // ── Torso ──
+    ctx.fillStyle = skin; ctx.strokeStyle = dark; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 1.22, size * 0.28, size * 0.42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // ── Arms ──
+    ctx.strokeStyle = dark; ctx.lineWidth = size * 0.17; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.24, cy - size * 1.52);
+    ctx.quadraticCurveTo(cx - size * 0.55, cy - size * 1.0, cx - size * 0.44, cy - size * 0.52);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx + size * 0.24, cy - size * 1.52);
+    ctx.quadraticCurveTo(cx + size * 0.55, cy - size * 1.0, cx + size * 0.44, cy - size * 0.52);
+    ctx.stroke();
+    // Fingers (3 long thin ones each hand)
+    ctx.lineWidth = size * 0.08;
+    for (let f = -1; f <= 1; f++) {
+      ctx.beginPath(); ctx.moveTo(cx - size * 0.44, cy - size * 0.52); ctx.lineTo(cx - size * (0.44 + f * 0.13), cy - size * 0.22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + size * 0.44, cy - size * 0.52); ctx.lineTo(cx + size * (0.44 + f * 0.13), cy - size * 0.22); ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
+
+    // ── Neck ──
+    ctx.fillStyle = skin; ctx.strokeStyle = dark; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 1.7, size * 0.11, size * 0.17, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // ── Head ──
+    ctx.fillStyle = skin; ctx.strokeStyle = dark; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 2.08, size * 0.44, size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Cat ears
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.2,  cy - size * 2.42);
+      ctx.lineTo(cx + s * size * 0.5,  cy - size * 2.76);
+      ctx.lineTo(cx + s * size * 0.44, cy - size * 2.35);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Large alien eyes
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = flash ? '#555' : '#1a0030';
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.17, cy - size * 2.1, size * 0.14, size * 0.1, -0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.17, cy - size * 2.1, size * 0.14, size * 0.1,  0.3, 0, Math.PI * 2); ctx.fill();
+    // Eye glow highlights
+    if (!flash) {
+      ctx.fillStyle = 'rgba(220,170,255,0.7)';
+      ctx.beginPath(); ctx.ellipse(cx - size * 0.17, cy - size * 2.12, size * 0.06, size * 0.04, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + size * 0.17, cy - size * 2.12, size * 0.06, size * 0.04,  0.3, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Nose slit
+    ctx.strokeStyle = dark; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(cx - 3, cy - size * 1.9); ctx.lineTo(cx, cy - size * 1.85); ctx.lineTo(cx + 3, cy - size * 1.9); ctx.stroke();
+    // Thin mouth
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.1, cy - size * 1.77); ctx.quadraticCurveTo(cx, cy - size * 1.72, cx + size * 0.1, cy - size * 1.77); ctx.stroke();
+
+    // Cosmic aura ring
+    if (!flash) {
+      ctx.shadowBlur = 14; ctx.shadowColor = '#cc88ff';
+      ctx.strokeStyle = 'rgba(200,136,255,0.35)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx, cy - size * 1.3, size * 0.7, size * 1.5, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowBlur = 0;
     }
 
