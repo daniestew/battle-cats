@@ -186,17 +186,14 @@ function _drawCatPreview(canvas, cat) {
     attacking:    false,
     hammerSwing:  0,
   };
-  // Alien cat is 2.7x taller — use smaller size and lower anchor so it fits the preview canvas
-  const size = cat.drawFn === 'alienCat' ? 24 : 36;
-  if (cat.drawFn === 'alienCat') fakeUnit.y = 108;
+  // Tall humanoid cats need a smaller size + lower anchor to fit the 120×110 preview canvas
+  const tallCats = new Set(['alienCat','samuraiCat','cyberCat','stormCat','gothicCat','nightCat']);
+  const size = tallCats.has(cat.drawFn) ? 24 : 36;
+  if (tallCats.has(cat.drawFn)) fakeUnit.y = 108;
 
   renderer._drawShadow(fakeUnit.x, fakeUnit.y, size);
-  if      (cat.drawFn === 'whiteCat')      renderer._drawWhiteCat(fakeUnit, size);
-  else if (cat.drawFn === 'marioCat')      renderer._drawMarioCat(fakeUnit, size);
-  else if (cat.drawFn === 'supersonicCat') renderer._drawSupersonicCat(fakeUnit, size);
-  else if (cat.drawFn === 'mbapeCat')      renderer._drawMbapeCat(fakeUnit, size);
-  else if (cat.drawFn === 'zombieCat')     renderer._drawZombieCat(fakeUnit, size);
-  else if (cat.drawFn === 'crazedCat')     renderer._drawCrazedCat(fakeUnit, size);
-  else if (cat.drawFn === 'alienCat')      renderer._drawAlienCat(fakeUnit, size);
-  else                                     renderer._drawGenericUnit(fakeUnit, size);
+  const fn = cat.drawFn;
+  const method = fn ? '_draw' + fn[0].toUpperCase() + fn.slice(1) : null;
+  if (method && typeof renderer[method] === 'function') renderer[method](fakeUnit, size);
+  else renderer._drawGenericUnit(fakeUnit, size);
 }

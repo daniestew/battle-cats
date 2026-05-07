@@ -8,7 +8,35 @@ const CAT_TYPES = [
   { id: 'mbappe',  name: 'Mbapé Cat',  icon: '⚽', cost: 30, cooldown: 1.0, hp: 90,  speed: 160, damage: 35, range: 0, attackType: 'melee', color: '#1a237e', drawFn: 'mbapeCat',  marketPrice: 200 },
   { id: 'zombie',  name: 'Zombie Cat', icon: '🧟', cost: 30, cooldown: 3.5, hp: 350, speed: 22,  damage: 50, range: 0, attackType: 'melee', color: '#4a7a4a', drawFn: 'zombieCat', marketPrice: 300 },
   { id: 'crazed',  name: 'Crazed Cat', icon: '😹', cost: 25, cooldown: 2.0, hp: 180, speed: 50,  damage: 35, range: 0,   attackType: 'melee', color: '#ff6600', drawFn: 'crazedCat', marketPrice: 350 },
-  { id: 'alien',   name: 'Alien Cat',  icon: '👽', cost: 50, cooldown: 5.0, hp: 400, speed: 35,  damage: 80, range: 300, attackType: 'laser', color: '#cc88ff', drawFn: 'alienCat',  marketPrice: 999 },
+  { id: 'alien',      name: 'Alien Cat',    icon: '👽', cost: 50, cooldown: 5.0, hp: 400, speed: 35,  damage: 80, range: 300, attackType: 'laser', color: '#cc88ff', drawFn: 'alienCat',      marketPrice: 999 },
+  // Row 1 — colorful
+  { id: 'aqua',       name: 'Aqua Cat',     icon: '💧', cost: 20, cooldown: 2.0, hp: 100, speed: 70,  damage: 20, range: 200, attackType: 'laser', color: '#4fc3f7', drawFn: 'aquaCat',       marketPrice: 180 },
+  { id: 'nature',     name: 'Nature Cat',   icon: '🌿', cost: 25, cooldown: 2.5, hp: 120, speed: 55,  damage: 18, range: 0,   attackType: 'melee', color: '#81c784', drawFn: 'natureCat',     marketPrice: 160 },
+  { id: 'thunder',    name: 'Thunder Cat',  icon: '🌩', cost: 30, cooldown: 1.5, hp: 70,  speed: 90,  damage: 45, range: 250, attackType: 'laser', color: '#fdd835', drawFn: 'thunderCat',    marketPrice: 220 },
+  { id: 'rose',       name: 'Rose Cat',     icon: '🌹', cost: 25, cooldown: 2.0, hp: 110, speed: 60,  damage: 25, range: 0,   attackType: 'melee', color: '#ce93d8', drawFn: 'roseCat',       marketPrice: 240 },
+  { id: 'pixel',      name: 'Pixel Cat',    icon: '🎮', cost: 20, cooldown: 2.0, hp: 95,  speed: 50,  damage: 30, range: 0,   attackType: 'melee', color: '#ff7043', drawFn: 'pixelCat',      marketPrice: 200 },
+  { id: 'muscle',     name: 'Muscle Cat',   icon: '💪', cost: 35, cooldown: 4.0, hp: 280, speed: 30,  damage: 40, range: 0,   attackType: 'melee', color: '#ff8f00', drawFn: 'muscleCat',     marketPrice: 270 },
+  // Row 2 — anime B&W
+  { id: 'samurai',    name: 'Samurai Cat',  icon: '⚔️', cost: 40, cooldown: 2.5, hp: 150, speed: 65,  damage: 55, range: 0,   attackType: 'melee', color: '#eceff1', drawFn: 'samuraiCat',    marketPrice: 320 },
+  { id: 'mummy',      name: 'Mummy Cat',    icon: '🩹', cost: 30, cooldown: 4.5, hp: 400, speed: 18,  damage: 35, range: 0,   attackType: 'melee', color: '#f5f5dc', drawFn: 'mummyCat',      marketPrice: 280 },
+  { id: 'wolf',       name: 'Wolf Cat',     icon: '🐺', cost: 30, cooldown: 2.0, hp: 130, speed: 100, damage: 40, range: 0,   attackType: 'melee', color: '#90a4ae', drawFn: 'wolfCat',       marketPrice: 300 },
+  { id: 'bride',      name: 'Bride Cat',    icon: '👰', cost: 25, cooldown: 2.5, hp: 140, speed: 50,  damage: 30, range: 200, attackType: 'laser', color: '#fafafa', drawFn: 'brideCat',      marketPrice: 260 },
+  { id: 'pilot',      name: 'Pilot Cat',    icon: '🥽', cost: 35, cooldown: 2.0, hp: 100, speed: 80,  damage: 50, range: 220, attackType: 'laser', color: '#b0bec5', drawFn: 'pilotCat',      marketPrice: 290 },
+  { id: 'petal',      name: 'Petal Cat',    icon: '🌸', cost: 25, cooldown: 2.5, hp: 160, speed: 55,  damage: 28, range: 0,   attackType: 'melee', color: '#f8bbd0', drawFn: 'petalCat',      marketPrice: 310 },
+  // Row 3 — mixed
+  { id: 'cyber',      name: 'Cyber Cat',    icon: '🤖', cost: 45, cooldown: 3.0, hp: 200, speed: 45,  damage: 60, range: 280, attackType: 'laser', color: '#546e7a', drawFn: 'cyberCat',      marketPrice: 380 },
+  { id: 'bat',        name: 'Bat Cat',      icon: '🦇', cost: 20, cooldown: 1.5, hp: 80,  speed: 120, damage: 35, range: 0,   attackType: 'melee', color: '#6a1b9a', drawFn: 'batCat',        marketPrice: 200 },
+  { id: 'spirit',     name: 'Spirit Cat',   icon: '👻', cost: 25, cooldown: 2.0, hp: 60,  speed: 70,  damage: 40, range: 230, attackType: 'laser', color: '#b3e5fc', drawFn: 'spiritCat',     marketPrice: 250 },
+  { id: 'doll',       name: 'Doll Cat',     icon: '🪆', cost: 15, cooldown: 1.8, hp: 100, speed: 60,  damage: 22, range: 0,   attackType: 'melee', color: '#fff9c4', drawFn: 'dollCat',       marketPrice: 150 },
+  { id: 'frog',       name: 'Frog Cat',     icon: '🐸', cost: 20, cooldown: 2.0, hp: 110, speed: 65,  damage: 20, range: 0,   attackType: 'melee', color: '#aed581', drawFn: 'frogCat',       marketPrice: 175 },
+  { id: 'pup',        name: 'Pup Cat',      icon: '🐾', cost: 15, cooldown: 1.5, hp: 75,  speed: 90,  damage: 15, range: 0,   attackType: 'melee', color: '#ffe0b2', drawFn: 'pupCat',        marketPrice: 165 },
+  // Row 4 — dark / dragon
+  { id: 'darkdragon', name: 'Dark Dragon',  icon: '🐲', cost: 50, cooldown: 5.0, hp: 500, speed: 35,  damage: 70, range: 0,   attackType: 'melee', color: '#1a237e', drawFn: 'darkDragonCat', marketPrice: 500 },
+  { id: 'storm',      name: 'Storm Cat',    icon: '⛈️', cost: 45, cooldown: 3.5, hp: 300, speed: 55,  damage: 65, range: 270, attackType: 'laser', color: '#0d1b2a', drawFn: 'stormCat',      marketPrice: 450 },
+  { id: 'gothic',     name: 'Gothic Cat',   icon: '🖤', cost: 40, cooldown: 3.0, hp: 220, speed: 50,  damage: 50, range: 0,   attackType: 'melee', color: '#212121', drawFn: 'gothicCat',     marketPrice: 400 },
+  { id: 'abyss',      name: 'Abyss Cat',    icon: '🌑', cost: 45, cooldown: 3.5, hp: 250, speed: 40,  damage: 60, range: 260, attackType: 'laser', color: '#0a0020', drawFn: 'abyssCat',      marketPrice: 420 },
+  { id: 'shadow',     name: 'Shadow Cat',   icon: '🌚', cost: 35, cooldown: 2.5, hp: 180, speed: 75,  damage: 45, range: 0,   attackType: 'melee', color: '#111111', drawFn: 'shadowCat',     marketPrice: 380 },
+  { id: 'night',      name: 'Night Cat',    icon: '🌙', cost: 45, cooldown: 3.5, hp: 270, speed: 60,  damage: 55, range: 250, attackType: 'laser', color: '#1a1a3a', drawFn: 'nightCat',      marketPrice: 460 },
 ];
 
 const ENEMY_TYPES = [
