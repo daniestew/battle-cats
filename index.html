@@ -35,12 +35,14 @@
     #xp-bar-inner { height: 100%; background: linear-gradient(90deg,#9b59b6,#e94560); border-radius: 5px; transition: width 0.4s; }
     #xp-label     { font-size: 0.75rem; color: #bbb; white-space: nowrap; }
     #profile-coins { font-size: 1rem; color: #ffd700; margin-left: auto; white-space: nowrap; }
-    #btn-market {
-      padding: 5px 16px; background: linear-gradient(90deg,#9b59b6,#6c3483);
+    #btn-market, #btn-equipment {
+      padding: 5px 16px;
       border: none; color: white; border-radius: 8px; cursor: pointer;
       font-size: 0.9rem; font-weight: bold; white-space: nowrap;
     }
-    #btn-market:hover { opacity: 0.85; }
+    #btn-market    { background: linear-gradient(90deg,#9b59b6,#6c3483); }
+    #btn-equipment { background: linear-gradient(90deg,#1a6e8a,#0e4d6e); }
+    #btn-market:hover, #btn-equipment:hover { opacity: 0.85; }
 
     /* ── Location Select ── */
     #screen-location {
@@ -61,6 +63,52 @@
       margin-bottom: 2.5rem;
       font-size: 1.1rem;
     }
+
+    /* ── Equipment Screen ── */
+    #screen-equipment {
+      flex-direction: column;
+      padding-top: 48px;
+      background: radial-gradient(ellipse at center, #16213e 0%, #0f3460 60%, #0a1a0a 100%);
+      overflow-y: auto;
+    }
+    .equip-header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px 32px 8px;
+    }
+    .equip-header h2 { font-size: 1.8rem; color: #7fdbff; }
+    #squad-counter {
+      margin-left: auto; font-size: 1rem; color: #ffd700; font-weight: bold;
+    }
+    #btn-back-equipment {
+      padding: 6px 18px; background: #333; border: none;
+      color: white; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    }
+    .equip-grid {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      padding: 24px 32px;
+      justify-content: center;
+    }
+    .equip-card {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 16px; padding: 20px 24px;
+      text-align: center; min-width: 180px; max-width: 220px;
+      transition: border-color 0.2s;
+    }
+    .equip-card.in-squad {
+      border-color: #7fdbff;
+      background: rgba(127,219,255,0.1);
+    }
+    .equip-card canvas { display: block; margin: 0 auto 10px; }
+    .equip-card .ecat-name  { font-size: 1rem; font-weight: bold; margin-bottom: 8px; }
+    .btn-squad {
+      padding: 7px 20px; border: none; border-radius: 8px;
+      cursor: pointer; font-weight: bold; font-size: 0.85rem;
+      transition: opacity 0.15s;
+    }
+    .btn-squad.add    { background: linear-gradient(90deg,#1a6e8a,#0e4d6e); color: white; }
+    .btn-squad.remove { background: #27ae60; color: white; }
+    .btn-squad:disabled { background: #444; color: #777; cursor: not-allowed; }
 
     /* ── Market Screen ── */
     #screen-market {
@@ -253,7 +301,18 @@
   <div id="xp-bar-outer"><div id="xp-bar-inner" style="width:0%"></div></div>
   <span id="xp-label">0 / 150 XP</span>
   <span id="profile-coins">🪙 0</span>
+  <button id="btn-equipment" onclick="showEquipment()">⚔️ Squad</button>
   <button id="btn-market" onclick="showMarket()">🛒 Market</button>
+</div>
+
+<!-- ── Equipment Screen ── -->
+<div id="screen-equipment" class="screen">
+  <div class="equip-header">
+    <button id="btn-back-equipment" onclick="showLocationSelect()">← Back</button>
+    <h2>⚔️ Squad Setup</h2>
+    <span id="squad-counter">Squad: 0 / 5</span>
+  </div>
+  <div class="equip-grid" id="equip-grid"></div>
 </div>
 
 <!-- ── Market Screen ── -->

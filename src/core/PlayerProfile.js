@@ -11,8 +11,8 @@ const PlayerProfile = {
     } catch (_) {
       this.data = this._defaults();
     }
-    // Ensure new fields exist on older saves
     if (!this.data.unlockedCats) this.data.unlockedCats = ['basic', 'laser', 'tank', 'rocket'];
+    if (!this.data.loadout)      this.data.loadout = this.data.unlockedCats.slice(0, 5);
     return this;
   },
 
@@ -78,6 +78,24 @@ const PlayerProfile = {
 
   ownsCat(catId) {
     return this.data.unlockedCats.includes(catId);
+  },
+
+  // ── Loadout (squad of up to 5 cats) ──────────────────────────
+
+  isInLoadout(catId) {
+    return this.data.loadout.includes(catId);
+  },
+
+  toggleLoadout(catId) {
+    if (this.isInLoadout(catId)) {
+      if (this.data.loadout.length <= 1) return false; // must keep at least 1
+      this.data.loadout = this.data.loadout.filter(id => id !== catId);
+    } else {
+      if (this.data.loadout.length >= 5) return false; // squad is full
+      this.data.loadout.push(catId);
+    }
+    this.save();
+    return true;
   },
 };
 

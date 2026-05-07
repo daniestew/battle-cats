@@ -16,7 +16,7 @@ class UIManager {
 
   buildCatButtons(state) {
     const bar     = document.getElementById('bottombar');
-    const owned   = PlayerProfile.data.unlockedCats;
+    const owned   = PlayerProfile.data.loadout;
     bar.innerHTML = '';
 
     CAT_TYPES.filter(cat => owned.includes(cat.id)).forEach(cat => {

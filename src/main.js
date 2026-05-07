@@ -38,6 +38,12 @@ function showMarket() {
   _buildMarketGrid();
 }
 
+function showEquipment() {
+  _showScreen('equipment');
+  _refreshProfileBar();
+  _buildEquipmentGrid();
+}
+
 // ── Location card click ───────────────────────────────────────
 
 function startGame(level, difficulty) {
@@ -111,6 +117,51 @@ function _buildMarketGrid() {
     card.insertBefore(previewCanvas, card.firstChild);
     grid.appendChild(card);
   });
+}
+
+function _buildEquipmentGrid() {
+  const grid  = document.getElementById('equip-grid');
+  const owned = CAT_TYPES.filter(c => PlayerProfile.ownsCat(c.id));
+  grid.innerHTML = '';
+  _refreshSquadCounter();
+
+  owned.forEach(cat => {
+    const inSquad  = PlayerProfile.isInLoadout(cat.id);
+    const squadFull = PlayerProfile.data.loadout.length >= 5;
+
+    const card = document.createElement('div');
+    card.className = 'equip-card' + (inSquad ? ' in-squad' : '');
+    card.id = 'equipcard-' + cat.id;
+
+    const previewCanvas = document.createElement('canvas');
+    previewCanvas.width  = 120;
+    previewCanvas.height = 110;
+    _drawCatPreview(previewCanvas, cat);
+
+    const btnLabel = inSquad ? 'In Squad ✓' : 'Add to Squad';
+    const btnClass = inSquad ? 'btn-squad remove' : 'btn-squad add';
+    const disabled = !inSquad && squadFull ? 'disabled' : '';
+
+    card.innerHTML = `
+      <div class="ecat-name">${cat.icon} ${cat.name}</div>
+      <button class="${btnClass}" id="squadbtn-${cat.id}" ${disabled}
+        onclick="toggleSquad('${cat.id}')">
+        ${btnLabel}
+      </button>
+    `;
+    card.insertBefore(previewCanvas, card.firstChild);
+    grid.appendChild(card);
+  });
+}
+
+function _refreshSquadCounter() {
+  document.getElementById('squad-counter').textContent =
+    `Squad: ${PlayerProfile.data.loadout.length} / 5`;
+}
+
+function toggleSquad(catId) {
+  PlayerProfile.toggleLoadout(catId);
+  _buildEquipmentGrid();
 }
 
 function buyCat(catId, price) {
