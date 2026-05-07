@@ -183,7 +183,8 @@
     .badge.medium { background: #e67e22; }
     .badge.hard    { background: #e74c3c; }
     .badge.extreme { background: linear-gradient(90deg, #cc00ff, #ff0044); }
-    .badge.noder   { background: linear-gradient(90deg, #2d8a00, #5cb85c); image-rendering: pixelated; letter-spacing: 2px; }
+    .badge.noder    { background: linear-gradient(90deg, #2d8a00, #5cb85c); image-rendering: pixelated; letter-spacing: 2px; }
+    .badge.survival { background: linear-gradient(90deg, #1a3a0a, #4a7a1a); border: 1px solid #7aaa3a; }
 
     /* ── Game Screen ── */
     #screen-game { flex-direction: column; background: #1a1a2e; }
@@ -353,6 +354,12 @@
       <div class="name">X Jump Alicante</div>
       <div class="desc">No mercy. Titans flood the field.<br>Only the best survive.</div>
       <span class="badge extreme">EXTREME</span>
+    </div>
+    <div class="location-card" onclick="startGame('99 Days in the Forest', 'survival')">
+      <div class="icon">🌲</div>
+      <div class="name">99 Days in the Forest</div>
+      <div class="desc">Deep woods, no mercy.<br>Brutes and titans lurk between the trees.</div>
+      <span class="badge survival">SURVIVAL</span>
     </div>
     <div class="location-card" onclick="startGame('Minecraft World', 'noder')">
       <div class="icon">⛏️</div>

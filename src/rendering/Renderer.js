@@ -22,7 +22,8 @@ class Renderer {
   _drawBackground(level, cw, ch) {
     const groundY = ch * GAME_CONSTANTS.GROUND_Y_RATIO;
 
-    if (level === 'Minecraft World') { this._drawMinecraftBackground(cw, ch, groundY); return; }
+    if (level === 'Minecraft World')       { this._drawMinecraftBackground(cw, ch, groundY); return; }
+    if (level === '99 Days in the Forest') { this._drawForestBackground(cw, ch, groundY); return; }
     this._drawSky(level, cw, groundY);
     if (level === 'Galaxy Jump Alicante' || level === 'X Jump Alicante') this._drawStars(cw, groundY);
     if (level === 'X Jump Alicante') this._drawNeonGrid(cw, groundY);
@@ -123,6 +124,99 @@ class Renderer {
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  _drawForestBackground(cw, ch, groundY) {
+    const { ctx } = this;
+
+    // Night sky gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+    sky.addColorStop(0, '#050d05');
+    sky.addColorStop(0.6, '#0a1f0a');
+    sky.addColorStop(1, '#0f2a0f');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, cw, groundY);
+
+    // Stars
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    for (let i = 0; i < 60; i++) {
+      const sx = (i * 193.7 + 41) % cw;
+      const sy = (i * 87.3 + 13)  % (groundY * 0.6);
+      ctx.fillRect(sx, sy, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);
+    }
+
+    // Moon — pale crescent glow
+    const mx = cw * 0.78, my = ch * 0.14, mr = 30;
+    const moonGlow = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 2.5);
+    moonGlow.addColorStop(0, 'rgba(220,240,200,0.18)');
+    moonGlow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = moonGlow;
+    ctx.beginPath(); ctx.arc(mx, my, mr * 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#d4e8b0';
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    // Crescent shadow
+    ctx.fillStyle = '#0a1a0a';
+    ctx.beginPath(); ctx.arc(mx - 10, my - 4, mr - 4, 0, Math.PI * 2); ctx.fill();
+
+    // Far background trees (dark silhouettes, tall pines)
+    const drawPine = (x, h, col) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(x, groundY - h);
+      ctx.lineTo(x - h * 0.35, groundY);
+      ctx.lineTo(x + h * 0.35, groundY);
+      ctx.closePath(); ctx.fill();
+    };
+    const farTrees = [0.04,0.10,0.18,0.26,0.33,0.40,0.50,0.58,0.65,0.73,0.82,0.90,0.97];
+    farTrees.forEach((fx, i) => drawPine(fx * cw, 80 + (i % 3) * 20, '#0d1f0d'));
+
+    // Mid trees (slightly brighter)
+    const midTrees = [0.07,0.15,0.23,0.35,0.46,0.54,0.62,0.70,0.79,0.87,0.94];
+    midTrees.forEach((fx, i) => drawPine(fx * cw, 60 + (i % 3) * 15, '#142814'));
+
+    // Fog layer at ground level
+    const fog = ctx.createLinearGradient(0, groundY - 30, 0, groundY + 20);
+    fog.addColorStop(0, 'rgba(180,220,160,0)');
+    fog.addColorStop(0.5, 'rgba(180,220,160,0.12)');
+    fog.addColorStop(1, 'rgba(180,220,160,0)');
+    ctx.fillStyle = fog;
+    ctx.fillRect(0, groundY - 30, cw, 50);
+
+    // Forest floor — dark earth with mossy green top
+    const ground = ctx.createLinearGradient(0, groundY, 0, ch);
+    ground.addColorStop(0, '#2a4a1a');
+    ground.addColorStop(0.15, '#1a3010');
+    ground.addColorStop(1, '#0a1508');
+    ctx.fillStyle = ground;
+    ctx.fillRect(0, groundY, cw, ch - groundY);
+
+    // Grass tuft line
+    ctx.strokeStyle = '#3a6020';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(cw, groundY); ctx.stroke();
+
+    // Random grass tufts
+    ctx.strokeStyle = '#4a7a28';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 40; i++) {
+      const gx = (i * 197.3 + 30) % cw;
+      const gy = groundY;
+      const h2 = 4 + (i % 5);
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 3, gy - h2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + 3, gy - h2); ctx.stroke();
+    }
+
+    // Fireflies
+    const t = (Date.now() / 1000) % (Math.PI * 2);
+    ctx.fillStyle = 'rgba(180,255,120,0.8)';
+    for (let i = 0; i < 8; i++) {
+      const fx2 = ((i * 277.1 + 50) % (cw * 0.8)) + cw * 0.1;
+      const fy2 = groundY - 20 - (i * 37.3) % 60;
+      const pulse = 0.4 + 0.6 * Math.abs(Math.sin(t * 1.5 + i * 0.9));
+      ctx.globalAlpha = pulse;
+      ctx.beginPath(); ctx.arc(fx2, fy2, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   }
 
   _drawMinecraftBackground(cw, ch, groundY) {
