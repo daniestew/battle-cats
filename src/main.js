@@ -99,18 +99,19 @@ function _buildMarketGrid() {
   const buyable = CAT_TYPES.filter(c => c.marketPrice !== undefined);
   grid.innerHTML = '';
 
+  const canvases = [];
+
   buyable.forEach(cat => {
-    const owned = PlayerProfile.ownsCat(cat.id);
+    const owned     = PlayerProfile.ownsCat(cat.id);
     const canAfford = PlayerProfile.data.coins >= cat.marketPrice;
 
     const card = document.createElement('div');
     card.className = 'market-card';
 
-    // Mini canvas preview of the cat
     const previewCanvas = document.createElement('canvas');
     previewCanvas.width  = 120;
     previewCanvas.height = 110;
-    _drawCatPreview(previewCanvas, cat);
+    canvases.push({ canvas: previewCanvas, cat });
 
     const btnLabel = owned ? 'Owned ✓' : `Buy — 🪙 ${cat.marketPrice}`;
     const btnClass = owned ? 'btn-buy owned' : 'btn-buy';
@@ -120,7 +121,7 @@ function _buildMarketGrid() {
       <div class="mcat-stats">
         ❤️ HP: ${cat.hp} &nbsp; ⚡ Cost: ${cat.cost}<br>
         💨 Speed: ${cat.speed} &nbsp; ⚔️ DMG: ${cat.damage}<br>
-        ${cat.isRanged || cat.attackType === 'laser' ? '🔫 Ranged laser' : '🥊 Melee'}
+        ${cat.attackType === 'laser' ? '🔫 Ranged laser' : '🥊 Melee'}
       </div>
       <button class="${btnClass}" id="buybtn-${cat.id}"
         ${owned || !canAfford ? 'disabled' : ''}
@@ -131,6 +132,16 @@ function _buildMarketGrid() {
     card.insertBefore(previewCanvas, card.firstChild);
     grid.appendChild(card);
   });
+
+  // Draw previews one per frame to avoid blocking the browser
+  let i = 0;
+  function drawNext() {
+    if (i >= canvases.length) return;
+    _drawCatPreview(canvases[i].canvas, canvases[i].cat);
+    i++;
+    requestAnimationFrame(drawNext);
+  }
+  requestAnimationFrame(drawNext);
 }
 
 function _buildEquipmentGrid() {
@@ -139,8 +150,10 @@ function _buildEquipmentGrid() {
   grid.innerHTML = '';
   _refreshSquadCounter();
 
+  const canvases = [];
+
   owned.forEach(cat => {
-    const inSquad  = PlayerProfile.isInLoadout(cat.id);
+    const inSquad   = PlayerProfile.isInLoadout(cat.id);
     const squadFull = PlayerProfile.data.loadout.length >= 5;
 
     const card = document.createElement('div');
@@ -150,7 +163,7 @@ function _buildEquipmentGrid() {
     const previewCanvas = document.createElement('canvas');
     previewCanvas.width  = 120;
     previewCanvas.height = 110;
-    _drawCatPreview(previewCanvas, cat);
+    canvases.push({ canvas: previewCanvas, cat });
 
     const btnLabel = inSquad ? 'In Squad ✓' : 'Add to Squad';
     const btnClass = inSquad ? 'btn-squad remove' : 'btn-squad add';
@@ -166,6 +179,15 @@ function _buildEquipmentGrid() {
     card.insertBefore(previewCanvas, card.firstChild);
     grid.appendChild(card);
   });
+
+  let i = 0;
+  function drawNext() {
+    if (i >= canvases.length) return;
+    _drawCatPreview(canvases[i].canvas, canvases[i].cat);
+    i++;
+    requestAnimationFrame(drawNext);
+  }
+  requestAnimationFrame(drawNext);
 }
 
 function _refreshSquadCounter() {
