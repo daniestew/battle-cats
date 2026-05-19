@@ -37,6 +37,12 @@ const CAT_TYPES = [
   { id: 'abyss',      name: 'Abyss Cat',    icon: '🌑', cost: 45, cooldown: 3.5, hp: 250, speed: 40,  damage: 60, range: 260, attackType: 'laser', color: '#0a0020', drawFn: 'abyssCat',      marketPrice: 420 },
   { id: 'shadow',     name: 'Shadow Cat',   icon: '🌚', cost: 35, cooldown: 2.5, hp: 180, speed: 75,  damage: 45, range: 0,   attackType: 'melee', color: '#111111', drawFn: 'shadowCat',     marketPrice: 380 },
   { id: 'night',      name: 'Night Cat',    icon: '🌙', cost: 45, cooldown: 3.5, hp: 270, speed: 60,  damage: 55, range: 250, attackType: 'laser', color: '#1a1a3a', drawFn: 'nightCat',      marketPrice: 460 },
+  // ── Classic Battle Cats evolutions ──
+  { id: 'axe',        name: 'Axe Cat',      icon: '🪓', cost: 22, cooldown: 2.0, hp: 110, speed: 48,  damage: 28, range: 0,   attackType: 'melee', color: '#b0864a', drawFn: 'axeCat',        marketPrice: 180 },
+  { id: 'bird',       name: 'Bird Cat',     icon: '🐦', cost: 28, cooldown: 3.0, hp: 75,  speed: 75,  damage: 32, range: 220, attackType: 'laser', color: '#87ceeb', drawFn: 'birdCat',       marketPrice: 220 },
+  { id: 'fish',       name: 'Fish Cat',     icon: '🐟', cost: 25, cooldown: 2.5, hp: 95,  speed: 38,  damage: 24, range: 190, attackType: 'laser', color: '#4488cc', drawFn: 'fishCat',       marketPrice: 170 },
+  { id: 'lion',       name: 'Lion Cat',     icon: '🦁', cost: 38, cooldown: 3.5, hp: 280, speed: 38,  damage: 48, range: 0,   attackType: 'melee', color: '#d4a020', drawFn: 'lionCat',       marketPrice: 350 },
+  { id: 'titankitty', name: 'Titan Kitty',  icon: '🗼', cost: 48, cooldown: 6.5, hp: 700, speed: 14,  damage: 80, range: 0,   attackType: 'melee', color: '#888888', drawFn: 'titanKittyCat', isBig: true, marketPrice: 500 },
 ];
 
 const ENEMY_TYPES = [

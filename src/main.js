@@ -29,6 +29,15 @@ window.addEventListener('DOMContentLoaded', () => {
     el.classList.add('fade');
   });
 
+  // ── Cheat keyboard shortcuts (in-game) ───────────────────────
+  window.addEventListener('keydown', e => {
+    if (!window._game || !window._game.state || window._game.state.gameOver) return;
+    if (e.key === 'e' || e.key === 'E') cheat_energy();
+    if (e.key === 'n' || e.key === 'N') cheat_nuke();
+    if (e.key === 'g' || e.key === 'G') cheat_godmode();
+    if (e.key === 'z' || e.key === 'Z') cheat_cooldowns();
+  });
+
   showLocationSelect();
 });
 
@@ -43,6 +52,11 @@ function showLocationSelect() {
   document.getElementById('overlay').classList.remove('active');
   _showScreen('location');
   _showProfileBar(true);
+  _refreshProfileBar();
+}
+
+function showCheats() {
+  _showScreen('cheats');
   _refreshProfileBar();
 }
 
@@ -233,4 +247,97 @@ function _drawCatPreview(canvas, cat) {
   const method = fn ? '_draw' + fn[0].toUpperCase() + fn.slice(1) : null;
   if (method && typeof renderer[method] === 'function') renderer[method](fakeUnit, size);
   else renderer._drawGenericUnit(fakeUnit, size);
+}
+
+// ── Cheats ────────────────────────────────────────────────────
+
+function _cheatToast(msg) {
+  const el = document.getElementById('cheat-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function cheat_coins() {
+  PlayerProfile.addCoins(1000);
+  _refreshProfileBar();
+  _cheatToast('🪙 +1000 coins!');
+}
+
+function cheat_xp() {
+  PlayerProfile.addXp(1000);
+  _refreshProfileBar();
+  _cheatToast('⭐ +1000 XP!');
+}
+
+function cheat_unlockAll() {
+  CAT_TYPES.forEach(c => PlayerProfile.unlockCat(c.id));
+  // Make sure loadout has at least the first 5 if empty
+  if (PlayerProfile.data.loadout.length === 0) {
+    PlayerProfile.data.loadout = CAT_TYPES.slice(0, 5).map(c => c.id);
+    PlayerProfile.save();
+  }
+  _cheatToast('🐱 All cats unlocked!');
+}
+
+function cheat_energy() {
+  if (window._game && window._game.state) {
+    window._game.state.energy = window._game.state.maxEnergy;
+    _cheatToast('⚡ Energy maxed!');
+  } else {
+    _cheatToast('⚡ Start a battle first!');
+  }
+}
+
+function cheat_nuke() {
+  if (window._game && window._game.state) {
+    const s = window._game.state;
+    s.units = s.units.filter(u => u.side !== 'enemy');
+    _cheatToast('💥 Enemies nuked!');
+  } else {
+    _cheatToast('💥 Start a battle first!');
+  }
+}
+
+let _godMode = false;
+function cheat_godmode() {
+  if (!window._game || !window._game.state) {
+    _cheatToast('🛡️ Start a battle first!');
+    return;
+  }
+  _godMode = !_godMode;
+  // Patch state so base can't take damage
+  const s = window._game.state;
+  if (_godMode) {
+    s._origPlayerBaseHp = s.playerBaseMaxHp;
+    Object.defineProperty(s, 'playerBaseHp', {
+      get() { return this._playerBaseHp ?? this.playerBaseMaxHp; },
+      set(v) { this._playerBaseHp = Math.max(v, this.playerBaseMaxHp); },
+      configurable: true,
+    });
+    _cheatToast('🛡️ God Mode ON!');
+  } else {
+    // Restore normal property
+    delete s.playerBaseHp;
+    delete s._playerBaseHp;
+    _cheatToast('🛡️ God Mode OFF');
+  }
+}
+
+function cheat_cooldowns() {
+  if (window._game && window._game.state) {
+    const cd = window._game.state.cooldowns;
+    Object.keys(cd).forEach(k => cd[k] = 0);
+    _cheatToast('🐇 Cooldowns cleared!');
+  } else {
+    _cheatToast('🐇 Start a battle first!');
+  }
+}
+
+function cheat_reset() {
+  if (!confirm('Reset ALL progress? This cannot be undone.')) return;
+  localStorage.removeItem('battlecats_profile');
+  location.reload();
 }

@@ -47,14 +47,65 @@
       60%  { opacity: 1; }
       100% { opacity: 0; }
     }
-    #btn-market, #btn-equipment {
+    #btn-market, #btn-equipment, #btn-cheats {
       padding: 5px 16px;
       border: none; color: white; border-radius: 8px; cursor: pointer;
       font-size: 0.9rem; font-weight: bold; white-space: nowrap;
     }
     #btn-market    { background: linear-gradient(90deg,#9b59b6,#6c3483); }
     #btn-equipment { background: linear-gradient(90deg,#1a6e8a,#0e4d6e); }
-    #btn-market:hover, #btn-equipment:hover { opacity: 0.85; }
+    #btn-cheats    { background: linear-gradient(90deg,#b8860b,#8b4513); }
+    #btn-market:hover, #btn-equipment:hover, #btn-cheats:hover { opacity: 0.85; }
+
+    /* ── Cheat Screen ── */
+    #screen-cheats {
+      flex-direction: column;
+      align-items: center;
+      padding-top: 48px;
+      background: radial-gradient(ellipse at center, #1a0a00 0%, #2d1500 60%, #1a0000 100%);
+      overflow-y: auto;
+    }
+    .cheats-header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px 32px 8px; width: 100%;
+    }
+    .cheats-header h2 { font-size: 1.8rem; color: #ffd700; }
+    .cheats-header p  { color: #aaa; font-size: 0.85rem; margin-top: 4px; }
+    #btn-back-cheats {
+      padding: 6px 18px; background: #333; border: none;
+      color: white; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    }
+    .cheats-grid {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      padding: 24px 32px; justify-content: center; width: 100%;
+    }
+    .cheat-card {
+      background: rgba(255,200,0,0.06);
+      border: 2px solid rgba(255,200,0,0.2);
+      border-radius: 16px; padding: 24px 28px;
+      text-align: center; min-width: 200px; max-width: 240px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cheat-card:hover { border-color: #ffd700; background: rgba(255,200,0,0.12); }
+    .cheat-card .cheat-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .cheat-card .cheat-name { font-size: 1rem; font-weight: bold; margin-bottom: 6px; }
+    .cheat-card .cheat-desc { font-size: 0.78rem; color: #aaa; margin-bottom: 14px; line-height: 1.5; }
+    .btn-cheat {
+      padding: 8px 20px; border: none; border-radius: 8px;
+      cursor: pointer; font-weight: bold; font-size: 0.9rem; color: white;
+      background: linear-gradient(90deg,#b8860b,#8b4513);
+      transition: opacity 0.15s;
+    }
+    .btn-cheat:hover { opacity: 0.85; }
+    .btn-cheat:active { transform: scale(0.97); }
+    .cheat-toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.85); color: #ffd700;
+      padding: 10px 24px; border-radius: 20px; font-size: 1rem; font-weight: bold;
+      pointer-events: none; opacity: 0; transition: opacity 0.3s;
+      z-index: 200; white-space: nowrap;
+    }
+    .cheat-toast.show { opacity: 1; }
 
     /* ── Location Select ── */
     #screen-location {
@@ -318,6 +369,78 @@
   <span id="save-indicator">✓ Saved</span>
   <button id="btn-equipment" onclick="showEquipment()">⚔️ Squad</button>
   <button id="btn-market" onclick="showMarket()">🛒 Market</button>
+  <button id="btn-cheats" onclick="showCheats()">🎮 Cheats</button>
+</div>
+<div class="cheat-toast" id="cheat-toast"></div>
+
+<!-- ── Cheat Screen ── -->
+<div id="screen-cheats" class="screen">
+  <div class="cheats-header">
+    <button id="btn-back-cheats" onclick="showLocationSelect()">← Back</button>
+    <div>
+      <h2>🎮 Cheat Codes</h2>
+      <p>In-game cheats also work with keyboard shortcuts shown below.</p>
+    </div>
+  </div>
+  <div class="cheats-grid">
+
+    <div class="cheat-card">
+      <div class="cheat-icon">🪙</div>
+      <div class="cheat-name">+1000 Coins</div>
+      <div class="cheat-desc">Add 1000 coins to your wallet instantly.</div>
+      <button class="btn-cheat" onclick="cheat_coins()">Activate</button>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-icon">⭐</div>
+      <div class="cheat-name">+1000 XP</div>
+      <div class="cheat-desc">Gain 1000 XP — may trigger level ups.</div>
+      <button class="btn-cheat" onclick="cheat_xp()">Activate</button>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-icon">🐱</div>
+      <div class="cheat-name">Unlock All Cats</div>
+      <div class="cheat-desc">Unlock every cat in the market for free.</div>
+      <button class="btn-cheat" onclick="cheat_unlockAll()">Activate</button>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-icon">⚡</div>
+      <div class="cheat-name">Max Energy</div>
+      <div class="cheat-desc">Fill energy to 100 during a battle.<br><em>Shortcut: press E in game</em></div>
+      <button class="btn-cheat" onclick="cheat_energy()">Activate</button>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-icon">💥</div>
+      <div class="cheat-name">Nuke Enemies</div>
+      <div class="cheat-desc">Instantly kill all enemies on screen.<br><em>Shortcut: press N in game</em></div>
+      <button class="btn-cheat" onclick="cheat_nuke()">Activate</button>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-icon">🛡️</div>
+      <div class="cheat-name">God Mode</div>
+      <div class="cheat-desc">Your base takes no damage this battle.<br><em>Shortcut: press G in game</em></div>
+      <button class="btn-cheat" onclick="cheat_godmode()">Activate</button>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-icon">🐇</div>
+      <div class="cheat-name">Zero Cooldowns</div>
+      <div class="cheat-desc">Reset all cat cooldowns to zero right now.<br><em>Shortcut: press Z in game</em></div>
+      <button class="btn-cheat" onclick="cheat_cooldowns()">Activate</button>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-icon">🗑️</div>
+      <div class="cheat-name">Reset Save</div>
+      <div class="cheat-desc">Wipe all progress and start fresh. Cannot be undone.</div>
+      <button class="btn-cheat" style="background:#c0392b" onclick="cheat_reset()">Reset</button>
+    </div>
+
+  </div>
 </div>
 
 <!-- ── Equipment Screen ── -->
