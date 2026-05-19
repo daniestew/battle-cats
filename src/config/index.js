@@ -87,6 +87,22 @@ const CAT_TYPES = [
   { id: 'gladiator',  name: 'Gladiator Cat',   icon: '🛡️', cost: 42, cooldown: 4.0, hp: 420, speed: 30,  damage: 60, range: 0,   attackType: 'melee', color: '#c62828', drawFn: 'gladiatorCat',  marketPrice: 430 },
   { id: 'shaman',     name: 'Shaman Cat',      icon: '🪄',  cost: 28, cooldown: 3.8, hp: 110, speed: 40,  damage: 52, range: 230, attackType: 'laser', color: '#1b5e20', drawFn: 'shamanCat',     marketPrice: 260 },
   { id: 'darkmage',   name: 'Dark Mage Cat',   icon: '🌙',  cost: 44, cooldown: 5.2, hp: 155, speed: 44,  damage: 82, range: 270, attackType: 'laser', color: '#1a237e', drawFn: 'darkMageCat',   marketPrice: 470 },
+  // ── Cat Guide style cats ──
+  { id: 'colossus',   name: 'Colossus Cat',    icon: '🐉',  cost: 70, cooldown:10.0, hp:1800, speed: 8,   damage:120, range: 0,   attackType: 'melee', color: '#1a1a1a', drawFn: 'colossusCat',   isBig: true, marketPrice: 900 },
+  { id: 'mushroom',   name: 'Mushroom Cat',    icon: '🍄',  cost: 18, cooldown: 2.2, hp: 95,  speed: 34,  damage: 22, range: 150, attackType: 'laser', color: '#e57373', drawFn: 'mushroomCat',   marketPrice: 160 },
+  { id: 'detective',  name: 'Detective Cat',   icon: '🔍',  cost: 26, cooldown: 3.0, hp: 120, speed: 50,  damage: 38, range: 0,   attackType: 'melee', color: '#5d4037', drawFn: 'detectiveCat',  marketPrice: 220 },
+  { id: 'business',   name: 'Business Cat',    icon: '💼',  cost: 20, cooldown: 2.0, hp: 100, speed: 45,  damage: 28, range: 0,   attackType: 'melee', color: '#37474f', drawFn: 'businessCat',   marketPrice: 175 },
+  { id: 'biker',      name: 'Biker Cat',       icon: '🏍️', cost: 28, cooldown: 2.2, hp: 130, speed: 95,  damage: 36, range: 0,   attackType: 'melee', color: '#212121', drawFn: 'bikerCat',      marketPrice: 240 },
+  { id: 'mermaid',    name: 'Mermaid Cat',     icon: '🧜',  cost: 32, cooldown: 4.0, hp: 140, speed: 40,  damage: 48, range: 210, attackType: 'laser', color: '#00acc1', drawFn: 'mermaidCat',    marketPrice: 290 },
+  { id: 'chef',       name: 'Chef Cat',        icon: '👨‍🍳', cost: 22, cooldown: 2.5, hp: 105, speed: 42,  damage: 30, range: 0,   attackType: 'melee', color: '#f5f5f5', drawFn: 'chefCat',       marketPrice: 190 },
+  { id: 'nurse',      name: 'Nurse Cat',       icon: '💊',  cost: 20, cooldown: 3.5, hp: 90,  speed: 38,  damage: 20, range: 200, attackType: 'laser', color: '#f8bbd0', drawFn: 'nurseCat',      marketPrice: 180 },
+  { id: 'rockstar',   name: 'Rockstar Cat',    icon: '🎸',  cost: 25, cooldown: 2.8, hp: 110, speed: 58,  damage: 35, range: 160, attackType: 'laser', color: '#6a1b9a', drawFn: 'rockstarCat',   marketPrice: 215 },
+  { id: 'sumo',       name: 'Sumo Cat',        icon: '🏆',  cost: 45, cooldown: 5.0, hp: 500, speed: 22,  damage: 65, range: 0,   attackType: 'melee', color: '#ffcc02', drawFn: 'sumoCat',       isBig: true, marketPrice: 420 },
+  { id: 'bunny',      name: 'Bunny Cat',       icon: '🐰',  cost: 16, cooldown: 1.5, hp: 75,  speed: 85,  damage: 20, range: 0,   attackType: 'melee', color: '#fce4ec', drawFn: 'bunnyCat',      marketPrice: 130 },
+  { id: 'scientist',  name: 'Scientist Cat',   icon: '🔬',  cost: 30, cooldown: 4.2, hp: 115, speed: 36,  damage: 58, range: 240, attackType: 'laser', color: '#e3f2fd', drawFn: 'scientistCat',  marketPrice: 270 },
+  { id: 'flower',     name: 'Flower Cat',      icon: '🌸',  cost: 18, cooldown: 2.0, hp: 80,  speed: 52,  damage: 24, range: 180, attackType: 'laser', color: '#f48fb1', drawFn: 'flowerCat',     marketPrice: 150 },
+  { id: 'punk',       name: 'Punk Cat',        icon: '🤘',  cost: 22, cooldown: 2.0, hp: 100, speed: 78,  damage: 32, range: 0,   attackType: 'melee', color: '#311b92', drawFn: 'punkCat',       marketPrice: 195 },
+  { id: 'sumo2',      name: 'Grand Sumo Cat',  icon: '🥇',  cost: 58, cooldown: 7.0, hp: 750, speed: 14,  damage: 95, range: 0,   attackType: 'melee', color: '#e65100', drawFn: 'grandSumoCat',  isBig: true, marketPrice: 580 },
 ];
 
 const ENEMY_TYPES = [
