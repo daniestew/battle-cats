@@ -3489,6 +3489,1548 @@ class Renderer {
     ctx.restore();
   }
 
+  // ── Samurai Cat ───────────────────────────────────────────────
+
+  _drawSamuraiCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Hakama (wide bottom)
+    ctx.fillStyle = flash ? '#888' : '#b71c1c';
+    ctx.strokeStyle = '#7f0000'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.55, cy + size * 0.35);
+    ctx.lineTo(cx - size * 0.62, cy + size * 0.95);
+    ctx.lineTo(cx + size * 0.62, cy + size * 0.95);
+    ctx.lineTo(cx + size * 0.55, cy + size * 0.35);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Hakama fold lines
+    ctx.strokeStyle = '#7f0000'; ctx.lineWidth = 1.5;
+    for (const dx of [-0.22, 0, 0.22]) {
+      ctx.beginPath(); ctx.moveTo(cx + dx * size, cy + size * 0.38);
+      ctx.lineTo(cx + dx * size, cy + size * 0.9); ctx.stroke();
+    }
+
+    // Kimono body
+    ctx.fillStyle = flash ? '#ccc' : '#eceff1';
+    ctx.strokeStyle = '#607d8b'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.02, size * 0.52, size * 0.55, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Kimono lapel (V-neck)
+    ctx.fillStyle = flash ? '#aaa' : '#b71c1c';
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.18, cy - size * 0.45);
+    ctx.lineTo(cx, cy + size * 0.1);
+    ctx.lineTo(cx + size * 0.18, cy - size * 0.45);
+    ctx.closePath(); ctx.fill();
+
+    // Arms + hands
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#ccc' : '#eceff1';
+      ctx.strokeStyle = '#607d8b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.6, cy - size * 0.05, size * 0.22, size * 0.38, s * 0.3, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Katana (right hand, angled up)
+    ctx.save();
+    ctx.translate(cx + size * 0.68, cy - size * 0.15);
+    ctx.rotate(-Math.PI * 0.35);
+    // Blade
+    ctx.strokeStyle = flash ? '#ddd' : '#e0e0e0'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, size * 0.1); ctx.lineTo(0, -size * 0.95); ctx.stroke();
+    // Edge gleam
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(size * 0.04, size * 0.05); ctx.lineTo(size * 0.04, -size * 0.85); ctx.stroke();
+    // Tsuba (guard)
+    ctx.fillStyle = '#ffd54f'; ctx.strokeStyle = '#f57f17'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(0, size * 0.12, size * 0.2, size * 0.08, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Handle
+    ctx.fillStyle = '#5d4037'; ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.rect(-size * 0.07, size * 0.14, size * 0.14, size * 0.38); ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    // Head
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#7f0000'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.42, size * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Samurai helmet (kabuto)
+    ctx.fillStyle = flash ? '#888' : '#b71c1c';
+    ctx.strokeStyle = '#7f0000'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.85, size * 0.46, size * 0.28, 0, Math.PI, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Helmet crest
+    ctx.fillStyle = flash ? '#aaa' : '#ffd54f';
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.1, cy - size * 1.1);
+    ctx.lineTo(cx, cy - size * 1.38);
+    ctx.lineTo(cx + size * 0.1, cy - size * 1.1);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Menpo (face mask — lower face)
+    ctx.fillStyle = flash ? '#777' : '#c62828';
+    ctx.beginPath(); ctx.rect(cx - size * 0.34, cy - size * 0.62, size * 0.68, size * 0.25);
+    ctx.fill();
+
+    // Eyes (fierce)
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath(); ctx.arc(cx - size * 0.16, cy - size * 0.7, size * 0.075, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.16, cy - size * 0.7, size * 0.075, 0, Math.PI * 2); ctx.fill();
+    // Angry brows
+    ctx.strokeStyle = '#7f0000'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.3, cy - size * 0.82); ctx.lineTo(cx - size * 0.05, cy - size * 0.77); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.3, cy - size * 0.82); ctx.lineTo(cx + size * 0.05, cy - size * 0.77); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // ── Archer Cat ────────────────────────────────────────────────
+
+  _drawArcherCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Cloak/hood
+    ctx.fillStyle = flash ? '#6d4c41' : '#4e342e';
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.6, cy + size * 0.9);
+    ctx.quadraticCurveTo(cx - size * 0.7, cy - size * 0.2, cx, cy - size * 0.5);
+    ctx.quadraticCurveTo(cx + size * 0.7, cy - size * 0.2, cx + size * 0.6, cy + size * 0.9);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Body under cloak
+    ctx.fillStyle = flash ? '#a0876e' : '#6d4c41';
+    ctx.beginPath(); ctx.ellipse(cx, cy + size * 0.22, size * 0.42, size * 0.52, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bow (left arm extended)
+    ctx.save();
+    ctx.strokeStyle = flash ? '#c9a55a' : '#795548'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx - size * 0.62, cy - size * 0.22, size * 0.55, -Math.PI * 0.55, Math.PI * 0.55);
+    ctx.stroke();
+    // Bowstring
+    ctx.strokeStyle = '#e0e0e0'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.62 + size * 0.55 * Math.cos(-Math.PI * 0.55), cy - size * 0.22 + size * 0.55 * Math.sin(-Math.PI * 0.55));
+    ctx.lineTo(cx - size * 0.62 + size * 0.55 * Math.cos(Math.PI * 0.55), cy - size * 0.22 + size * 0.55 * Math.sin(Math.PI * 0.55));
+    ctx.stroke();
+    ctx.restore();
+
+    // Arrow (nocked)
+    ctx.save();
+    ctx.translate(cx - size * 0.1, cy - size * 0.22);
+    ctx.rotate(-Math.PI * 0.08);
+    ctx.strokeStyle = '#a1887f'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-size * 0.55, 0); ctx.lineTo(size * 0.35, 0); ctx.stroke();
+    // Arrowhead
+    ctx.fillStyle = '#9e9e9e';
+    ctx.beginPath(); ctx.moveTo(size * 0.35, 0); ctx.lineTo(size * 0.22, -size * 0.07); ctx.lineTo(size * 0.22, size * 0.07); ctx.closePath(); ctx.fill();
+    // Fletching
+    ctx.fillStyle = '#ef5350';
+    ctx.beginPath(); ctx.moveTo(-size * 0.45, 0); ctx.lineTo(-size * 0.58, -size * 0.1); ctx.lineTo(-size * 0.52, 0); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-size * 0.45, 0); ctx.lineTo(-size * 0.58, size * 0.1); ctx.lineTo(-size * 0.52, 0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    // Head with hood
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.08, cy - size * 0.62, size * 0.36, size * 0.34, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Hood over head
+    ctx.fillStyle = flash ? '#6d4c41' : '#4e342e';
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.08, cy - size * 0.78, size * 0.42, size * 0.28, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+    // Cat ears inside hood
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+      ctx.beginPath();
+      ctx.moveTo(cx + size * 0.08 + s * size * 0.25, cy - size * 0.94);
+      ctx.lineTo(cx + size * 0.08 + s * (size * 0.25 + size * 0.12), cy - size * 0.94 - size * 0.2);
+      ctx.lineTo(cx + size * 0.08 + s * size * 0.1, cy - size * 1.02);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Focused eyes
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath(); ctx.arc(cx - size * 0.02, cy - size * 0.64, size * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.2, cy - size * 0.64, size * 0.07, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ── Wizard Cat ────────────────────────────────────────────────
+
+  _drawWizardCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Robe
+    ctx.fillStyle = flash ? '#7c5cbf' : '#4a148c';
+    ctx.strokeStyle = '#311b92'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.55, cy + size * 0.95);
+    ctx.lineTo(cx - size * 0.48, cy - size * 0.28);
+    ctx.quadraticCurveTo(cx, cy - size * 0.4, cx + size * 0.48, cy - size * 0.28);
+    ctx.lineTo(cx + size * 0.55, cy + size * 0.95);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Robe star pattern
+    ctx.fillStyle = 'rgba(255,215,0,0.35)';
+    for (const [sx, sy] of [[-0.25, 0.1], [0.2, 0.35], [-0.08, 0.62], [0.3, 0.7]]) {
+      ctx.font = `${size * 0.22}px serif`; ctx.textAlign = 'center';
+      ctx.fillText('✦', cx + sx * size, cy + sy * size);
+    }
+
+    // Staff (left hand)
+    ctx.strokeStyle = '#6d4c41'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.55, cy + size * 0.85); ctx.lineTo(cx - size * 0.62, cy - size * 1.2); ctx.stroke();
+    // Orb on staff
+    const orbGrad = ctx.createRadialGradient(cx - size * 0.65, cy - size * 1.28, 0, cx - size * 0.65, cy - size * 1.28, size * 0.22);
+    orbGrad.addColorStop(0, '#ce93d8');
+    orbGrad.addColorStop(0.5, '#7b1fa2');
+    orbGrad.addColorStop(1, '#4a0072');
+    ctx.fillStyle = orbGrad;
+    ctx.strokeStyle = '#ce93d8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx - size * 0.65, cy - size * 1.3, size * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Orb shimmer
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.beginPath(); ctx.arc(cx - size * 0.72, cy - size * 1.38, size * 0.07, 0, Math.PI * 2); ctx.fill();
+
+    // Magic sparkles around orb
+    ctx.fillStyle = '#ffd54f';
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const d = size * 0.32;
+      ctx.beginPath(); ctx.arc(cx - size * 0.65 + Math.cos(a) * d, cy - size * 1.3 + Math.sin(a) * d, size * 0.04, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Head
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#311b92'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.62, size * 0.4, size * 0.38, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Pointy wizard hat
+    ctx.fillStyle = flash ? '#7c5cbf' : '#4a148c';
+    ctx.strokeStyle = '#311b92'; ctx.lineWidth = 2;
+    // Brim
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.94, size * 0.52, size * 0.12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Cone
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.52, cy - size * 0.94);
+    ctx.lineTo(cx, cy - size * 1.7);
+    ctx.lineTo(cx + size * 0.52, cy - size * 0.94);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Hat star
+    ctx.fillStyle = '#ffd54f';
+    ctx.font = `${size * 0.28}px serif`; ctx.textAlign = 'center';
+    ctx.fillText('★', cx + size * 0.08, cy - size * 1.18);
+
+    // Glowing eyes
+    ctx.fillStyle = '#ce93d8';
+    ctx.beginPath(); ctx.arc(cx - size * 0.16, cy - size * 0.65, size * 0.09, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.16, cy - size * 0.65, size * 0.09, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(cx - size * 0.16, cy - size * 0.65, size * 0.04, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.16, cy - size * 0.65, size * 0.04, 0, Math.PI * 2); ctx.fill();
+
+    // Long beard (wise wizard)
+    ctx.fillStyle = '#eceff1'; ctx.strokeStyle = '#b0bec5'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.22, cy - size * 0.4);
+    ctx.quadraticCurveTo(cx - size * 0.28, cy + size * 0.22, cx - size * 0.08, cy + size * 0.38);
+    ctx.quadraticCurveTo(cx + size * 0.04, cy + size * 0.42, cx + size * 0.22, cy + size * 0.2);
+    ctx.lineTo(cx + size * 0.18, cy - size * 0.4);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // ── Angel Cat ─────────────────────────────────────────────────
+
+  _drawAngelCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Wings (large feathered)
+    for (const s of [-1, 1]) {
+      const wingGrad = ctx.createLinearGradient(cx + s * size * 0.3, cy - size * 0.4, cx + s * size * 1.2, cy + size * 0.4);
+      wingGrad.addColorStop(0, flash ? '#fff' : '#fffde7');
+      wingGrad.addColorStop(1, flash ? '#ddd' : '#fff9c4');
+      ctx.fillStyle = wingGrad;
+      ctx.strokeStyle = '#f9a825'; ctx.lineWidth = 1.5;
+      // Primary feathers
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.35, cy - size * 0.2);
+      ctx.quadraticCurveTo(cx + s * size * 1.0, cy - size * 0.6, cx + s * size * 1.15, cy - size * 0.05);
+      ctx.quadraticCurveTo(cx + s * size * 0.85, cy + size * 0.5, cx + s * size * 0.35, cy + size * 0.35);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Feather lines
+      ctx.strokeStyle = 'rgba(249,168,37,0.4)'; ctx.lineWidth = 1;
+      for (let i = 0; i < 5; i++) {
+        const t = i / 4;
+        const fx = cx + s * (size * 0.35 + t * size * 0.65);
+        const fy = cy - size * 0.2 + t * size * 0.42;
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + s * size * 0.12, fy + size * 0.22); ctx.stroke();
+      }
+    }
+
+    // White robe
+    ctx.fillStyle = flash ? '#f0f0f0' : '#fff9c4';
+    ctx.strokeStyle = '#f9a825'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.48, cy + size * 0.95);
+    ctx.lineTo(cx - size * 0.4, cy - size * 0.28);
+    ctx.quadraticCurveTo(cx, cy - size * 0.38, cx + size * 0.4, cy - size * 0.28);
+    ctx.lineTo(cx + size * 0.48, cy + size * 0.95);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Divine light glow on body
+    ctx.fillStyle = 'rgba(255,249,196,0.3)';
+    ctx.beginPath(); ctx.ellipse(cx, cy, size * 0.7, size * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Head
+    ctx.fillStyle = flash ? '#fff' : '#fff9e6';
+    ctx.strokeStyle = '#f9a825'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.42, size * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Halo
+    const haloGrad = ctx.createRadialGradient(cx, cy - size * 1.1, size * 0.25, cx, cy - size * 1.1, size * 0.45);
+    haloGrad.addColorStop(0, 'rgba(255,215,0,0.9)');
+    haloGrad.addColorStop(0.4, 'rgba(255,215,0,0.5)');
+    haloGrad.addColorStop(1, 'rgba(255,215,0,0)');
+    ctx.fillStyle = haloGrad;
+    ctx.beginPath(); ctx.arc(cx, cy - size * 1.1, size * 0.45, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 1.1, size * 0.36, size * 0.1, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Cat ears (soft, white)
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#fff' : '#fff9e6';
+      ctx.strokeStyle = '#f9a825'; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.3, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.3 + size * 0.15), cy - size * 0.98 - size * 0.25);
+      ctx.lineTo(cx + s * size * 0.1, cy - size * 1.07);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Inner ear pink
+      ctx.fillStyle = '#fce4ec';
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.3, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.3 + size * 0.1), cy - size * 0.98 - size * 0.17);
+      ctx.lineTo(cx + s * size * 0.13, cy - size * 1.04);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Serene eyes
+    ctx.fillStyle = '#81d4fa';
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.16, cy - size * 0.68, size * 0.1, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.16, cy - size * 0.68, size * 0.1, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0277bd';
+    ctx.beginPath(); ctx.arc(cx - size * 0.16, cy - size * 0.68, size * 0.05, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.16, cy - size * 0.68, size * 0.05, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ── Demon Cat ─────────────────────────────────────────────────
+
+  _drawDemonCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Dark wings (bat-like)
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#555' : '#4a0000';
+      ctx.strokeStyle = '#880e4f'; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.38, cy - size * 0.15);
+      ctx.lineTo(cx + s * size * 1.1, cy - size * 0.75);
+      ctx.lineTo(cx + s * size * 1.05, cy - size * 0.25);
+      ctx.lineTo(cx + s * size * 1.18, cy + size * 0.15);
+      ctx.lineTo(cx + s * size * 0.9, cy + size * 0.05);
+      ctx.lineTo(cx + s * size * 0.88, cy + size * 0.35);
+      ctx.lineTo(cx + s * size * 0.38, cy + size * 0.3);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Wing membrane lines
+      ctx.strokeStyle = 'rgba(136,14,79,0.5)'; ctx.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + s * size * 0.38, cy);
+        ctx.lineTo(cx + s * (size * 0.38 + i * size * 0.22 + size * 0.22), cy - size * (0.2 + i * 0.12));
+        ctx.stroke();
+      }
+    }
+
+    // Dark body
+    ctx.fillStyle = flash ? '#5a0020' : '#880e4f';
+    ctx.strokeStyle = '#4a0000'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy + size * 0.12, size * 0.58, size * 0.65, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Dark armor markings
+    ctx.strokeStyle = '#ad1457'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy - size * 0.25); ctx.lineTo(cx, cy + size * 0.55); ctx.stroke();
+    for (const dy of [0.05, 0.28]) {
+      ctx.beginPath(); ctx.moveTo(cx - size * 0.45, cy + dy * size); ctx.lineTo(cx + size * 0.45, cy + dy * size); ctx.stroke();
+    }
+
+    // Clawed arms
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#5a0020' : '#7b0030';
+      ctx.strokeStyle = '#4a0000'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.65, cy - size * 0.05, size * 0.24, size * 0.4, s * 0.3, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Claws
+      ctx.strokeStyle = '#ffcdd2'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + s * size * (0.65 + i * 0.1), cy + size * 0.35);
+        ctx.lineTo(cx + s * size * (0.72 + i * 0.1), cy + size * 0.52);
+        ctx.stroke();
+      }
+    }
+
+    // Tail (spaded)
+    ctx.strokeStyle = '#880e4f'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + size * 0.72);
+    ctx.quadraticCurveTo(cx + size * 0.7, cy + size * 1.0, cx + size * 0.55, cy + size * 1.3);
+    ctx.stroke();
+    ctx.fillStyle = '#880e4f'; ctx.strokeStyle = '#4a0000'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + size * 0.55, cy + size * 1.3);
+    ctx.lineTo(cx + size * 0.72, cy + size * 1.42);
+    ctx.lineTo(cx + size * 0.42, cy + size * 1.42);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Head
+    ctx.fillStyle = flash ? '#6a0020' : '#880e4f';
+    ctx.strokeStyle = '#4a0000'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.62, size * 0.44, size * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Horns
+    ctx.fillStyle = flash ? '#555' : '#1a1a1a';
+    ctx.strokeStyle = '#4a0000'; ctx.lineWidth = 1.5;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.3, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.3 + size * 0.08), cy - size * 1.3);
+      ctx.lineTo(cx + s * size * 0.16, cy - size * 0.98);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Cat ears (pointed, devilish)
+    ctx.fillStyle = flash ? '#6a0020' : '#880e4f';
+    ctx.strokeStyle = '#4a0000'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.22, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.22 + size * 0.18), cy - size * 0.98 - size * 0.3);
+      ctx.lineTo(cx + s * size * 0.06, cy - size * 1.06);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Glowing red eyes
+    for (const ox of [-size * 0.18, size * 0.18]) {
+      const eg = ctx.createRadialGradient(cx + ox, cy - size * 0.65, 0, cx + ox, cy - size * 0.65, size * 0.14);
+      eg.addColorStop(0, '#ff1744'); eg.addColorStop(1, 'rgba(255,23,68,0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath(); ctx.arc(cx + ox, cy - size * 0.65, size * 0.14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff1744';
+      ctx.beginPath(); ctx.arc(cx + ox, cy - size * 0.65, size * 0.06, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  // ── Cowboy Cat ────────────────────────────────────────────────
+
+  _drawCowboyCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Jeans/boots
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#9badc0' : '#1565c0';
+      ctx.strokeStyle = '#0d47a1'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.22, cy + size * 0.68, size * 0.22, size * 0.35, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Boot
+      ctx.fillStyle = flash ? '#8d6e63' : '#5d4037';
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.22, cy + size * 0.98, size * 0.25, size * 0.16, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Spur
+      ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx + s * size * 0.42, cy + size * 0.98, size * 0.08, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Shirt
+    ctx.fillStyle = flash ? '#e57373' : '#c62828';
+    ctx.strokeStyle = '#b71c1c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy + size * 0.05, size * 0.52, size * 0.58, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Vest
+    ctx.fillStyle = flash ? '#a0836a' : '#6d4c41';
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.3, cy - size * 0.45);
+    ctx.lineTo(cx - size * 0.35, cy + size * 0.5);
+    ctx.lineTo(cx, cy + size * 0.55);
+    ctx.lineTo(cx + size * 0.35, cy + size * 0.5);
+    ctx.lineTo(cx + size * 0.3, cy - size * 0.45);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Badge
+    ctx.fillStyle = '#ffd54f'; ctx.strokeStyle = '#f57f17'; ctx.lineWidth = 1;
+    ctx.font = `${size * 0.2}px serif`; ctx.textAlign = 'center';
+    ctx.fillText('★', cx + size * 0.15, cy + size * 0.05);
+
+    // Arms
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#e57373' : '#c62828';
+      ctx.strokeStyle = '#b71c1c'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.6, cy - size * 0.05, size * 0.2, size * 0.38, s * 0.2, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Lasso (right hand)
+    ctx.strokeStyle = '#a1887f'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx + size * 0.85, cy - size * 0.28, size * 0.2, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.65, cy - size * 0.28); ctx.lineTo(cx + size * 0.58, cy - size * 0.18); ctx.stroke();
+
+    // Head
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.42, size * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Cat ears
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+      ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.3, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.3 + size * 0.15), cy - size * 0.98 - size * 0.25);
+      ctx.lineTo(cx + s * size * 0.1, cy - size * 1.08);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Cowboy hat (10-gallon)
+    ctx.fillStyle = flash ? '#8d6e63' : '#5d4037';
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 2;
+    // Wide brim
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.98, size * 0.62, size * 0.14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Crown
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.38, cy - size * 0.98);
+    ctx.quadraticCurveTo(cx - size * 0.38, cy - size * 1.42, cx, cy - size * 1.45);
+    ctx.quadraticCurveTo(cx + size * 0.38, cy - size * 1.42, cx + size * 0.38, cy - size * 0.98);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Hat band
+    ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.38, cy - size * 1.06); ctx.lineTo(cx + size * 0.38, cy - size * 1.06); ctx.stroke();
+
+    // Eyes + smile
+    ctx.fillStyle = '#5d4037';
+    ctx.beginPath(); ctx.arc(cx - size * 0.16, cy - size * 0.68, size * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.16, cy - size * 0.68, size * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(cx, cy - size * 0.57, size * 0.14, 0, Math.PI); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // ── Robot Cat ─────────────────────────────────────────────────
+
+  _drawRobotCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size * 1.1;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Legs (hydraulic pistons)
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#90a4ae' : '#546e7a';
+      ctx.strokeStyle = '#263238'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.rect(cx + s * size * 0.22, cy + size * 0.92, s > 0 ? size * 0.32 : -size * 0.32, size * 0.42);
+      ctx.fill(); ctx.stroke();
+      // Piston detail
+      ctx.strokeStyle = '#37474f'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(cx + s * size * 0.34, cy + size * 0.96); ctx.lineTo(cx + s * size * 0.34, cy + size * 1.28); ctx.stroke();
+      // Foot
+      ctx.fillStyle = flash ? '#78909c' : '#37474f';
+      ctx.beginPath(); ctx.rect(cx + s * size * 0.16, cy + size * 1.32, s > 0 ? size * 0.5 : -size * 0.5, size * 0.14);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Torso (big boxy)
+    ctx.fillStyle = flash ? '#90a4ae' : '#37474f';
+    ctx.strokeStyle = '#263238'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(cx - size * 0.72, cy - size * 0.05, size * 1.44, size * 1.02, size * 0.1);
+    ctx.fill(); ctx.stroke();
+    // Chest panel
+    ctx.fillStyle = flash ? '#78909c' : '#263238';
+    ctx.beginPath(); ctx.roundRect(cx - size * 0.52, cy + size * 0.1, size * 1.04, size * 0.65, size * 0.08);
+    ctx.fill(); ctx.stroke();
+    // Chest lights
+    for (const [lx, lc] of [[-0.28, '#ef5350'], [0, '#ffd54f'], [0.28, '#4caf50']]) {
+      ctx.fillStyle = flash ? '#ccc' : lc;
+      ctx.beginPath(); ctx.arc(cx + lx * size, cy + size * 0.45, size * 0.09, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Arms (mechanical)
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#90a4ae' : '#546e7a';
+      ctx.strokeStyle = '#263238'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.88, cy + size * 0.38, size * 0.22, size * 0.48, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Claw hand
+      ctx.fillStyle = flash ? '#78909c' : '#37474f';
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.95, cy + size * 0.82, size * 0.2, size * 0.18, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Claw fingers
+      ctx.strokeStyle = '#546e7a'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + s * size * (0.95 + i * 0.08), cy + size * 0.98);
+        ctx.lineTo(cx + s * size * (0.95 + i * 0.1), cy + size * 1.14);
+        ctx.stroke();
+      }
+    }
+
+    // Neck joint
+    ctx.fillStyle = flash ? '#90a4ae' : '#546e7a';
+    ctx.strokeStyle = '#263238'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.rect(cx - size * 0.18, cy - size * 0.22, size * 0.36, size * 0.2); ctx.fill(); ctx.stroke();
+
+    // Head (boxy)
+    ctx.fillStyle = flash ? '#90a4ae' : '#37474f';
+    ctx.strokeStyle = '#263238'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(cx - size * 0.55, cy - size * 0.92, size * 1.1, size * 0.75, size * 0.1);
+    ctx.fill(); ctx.stroke();
+
+    // Robot cat ears (antenna)
+    for (const s of [-1, 1]) {
+      ctx.strokeStyle = '#263238'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx + s * size * 0.35, cy - size * 0.92); ctx.lineTo(cx + s * size * 0.38, cy - size * 1.28); ctx.stroke();
+      ctx.fillStyle = flash ? '#ef5350' : '#f44336';
+      ctx.beginPath(); ctx.arc(cx + s * size * 0.38, cy - size * 1.32, size * 0.08, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Visor eyes (screen)
+    ctx.fillStyle = flash ? '#80cbc4' : '#00bcd4';
+    ctx.strokeStyle = '#006064'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(cx - size * 0.42, cy - size * 0.76, size * 0.84, size * 0.3, size * 0.06);
+    ctx.fill(); ctx.stroke();
+    // Eye pixels
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.rect(cx - size * 0.3, cy - size * 0.72, size * 0.2, size * 0.22); ctx.fill();
+    ctx.beginPath(); ctx.rect(cx + size * 0.1, cy - size * 0.72, size * 0.2, size * 0.22); ctx.fill();
+    ctx.fillStyle = flash ? '#80cbc4' : '#006064';
+    ctx.beginPath(); ctx.rect(cx - size * 0.23, cy - size * 0.67, size * 0.1, size * 0.12); ctx.fill();
+    ctx.beginPath(); ctx.rect(cx + size * 0.13, cy - size * 0.67, size * 0.1, size * 0.12); ctx.fill();
+
+    // Speaker mouth grill
+    ctx.strokeStyle = '#546e7a'; ctx.lineWidth = 1.5;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath(); ctx.moveTo(cx + i * size * 0.12, cy - size * 0.32); ctx.lineTo(cx + i * size * 0.12, cy - size * 0.2); ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // ── Scythe Cat (grim reaper style) ───────────────────────────
+
+  _drawScytheCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Dark reaper cloak
+    ctx.fillStyle = flash ? '#333' : '#212121';
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.65, cy + size * 0.95);
+    ctx.quadraticCurveTo(cx - size * 0.72, cy - size * 0.4, cx, cy - size * 0.55);
+    ctx.quadraticCurveTo(cx + size * 0.72, cy - size * 0.4, cx + size * 0.65, cy + size * 0.95);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Cloak folds
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.5;
+    for (const dx of [-0.32, 0, 0.32]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * size, cy - size * 0.35);
+      ctx.quadraticCurveTo(cx + dx * size * 0.8, cy + size * 0.3, cx + dx * size, cy + size * 0.9);
+      ctx.stroke();
+    }
+
+    // Scythe (large, dramatic)
+    // Handle
+    ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.35, cy + size * 0.8); ctx.lineTo(cx - size * 0.42, cy - size * 1.5); ctx.stroke();
+    // Blade
+    ctx.save();
+    ctx.translate(cx - size * 0.42, cy - size * 1.5);
+    ctx.rotate(Math.PI * 0.15);
+    const bladeGrad = ctx.createLinearGradient(0, 0, size * 0.9, 0);
+    bladeGrad.addColorStop(0, '#e0e0e0');
+    bladeGrad.addColorStop(0.5, '#9e9e9e');
+    bladeGrad.addColorStop(1, '#212121');
+    ctx.fillStyle = flash ? '#ccc' : bladeGrad;
+    ctx.strokeStyle = '#757575'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(size * 0.65, -size * 0.2, size * 0.88, size * 0.18);
+    ctx.quadraticCurveTo(size * 0.5, size * 0.1, size * 0.05, size * 0.32);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Blade gleam
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(size * 0.1, -size * 0.02); ctx.quadraticCurveTo(size * 0.55, -size * 0.15, size * 0.82, size * 0.12); ctx.stroke();
+    ctx.restore();
+
+    // Skull face inside hood
+    ctx.fillStyle = flash ? '#ccc' : '#f5f5f5';
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.62, size * 0.36, size * 0.35, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Skull eyes (dark hollows)
+    ctx.fillStyle = '#111';
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.15, cy - size * 0.66, size * 0.1, size * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.15, cy - size * 0.66, size * 0.1, size * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+    // Nose cavity
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.54, size * 0.05, size * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+    // Teeth
+    ctx.fillStyle = '#111';
+    ctx.strokeStyle = '#ccc'; ctx.lineWidth = 1;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath(); ctx.rect(cx + i * size * 0.09 - size * 0.03, cy - size * 0.44, size * 0.06, size * 0.09); ctx.fill(); ctx.stroke();
+    }
+
+    // Cat ears (barely visible under hood)
+    ctx.fillStyle = flash ? '#333' : '#1a1a1a';
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.28, cy - size * 0.9);
+      ctx.lineTo(cx + s * (size * 0.28 + size * 0.15), cy - size * 0.9 - size * 0.22);
+      ctx.lineTo(cx + s * size * 0.1, cy - size * 0.98);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // ── Berserker Cat ─────────────────────────────────────────────
+
+  _drawBerserkerCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Rage aura
+    for (let i = 3; i >= 1; i--) {
+      ctx.fillStyle = `rgba(255,${100 - i * 20},0,${0.08 * i})`;
+      ctx.beginPath(); ctx.ellipse(cx, cy, size * (0.8 + i * 0.22), size * (0.9 + i * 0.22), 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Torn pants
+    ctx.fillStyle = flash ? '#7e6a50' : '#4e342e';
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy + size * 0.62, size * 0.58, size * 0.44, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Torn edges
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 1.5;
+    for (const dx of [-0.42, -0.14, 0.18, 0.46]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * size, cy + size * 0.95);
+      ctx.lineTo(cx + dx * size + (Math.random() > 0.5 ? size * 0.06 : -size * 0.06), cy + size * 1.1);
+      ctx.stroke();
+    }
+
+    // Muscular torso (shirtless)
+    ctx.fillStyle = flash ? '#ffab80' : '#e8956d';
+    ctx.strokeStyle = '#bf360c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.05, size * 0.62, size * 0.68, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Battle scars
+    ctx.strokeStyle = '#c62828'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.3, cy - size * 0.3); ctx.lineTo(cx + size * 0.1, cy + size * 0.1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.2, cy - size * 0.18); ctx.lineTo(cx + size * 0.42, cy + size * 0.15); ctx.stroke();
+
+    // Large swinging arms
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#ffab80' : '#e8956d';
+      ctx.strokeStyle = '#bf360c'; ctx.lineWidth = 2;
+      // Upper arm (raised)
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.72, cy - size * 0.3, size * 0.28, size * 0.44, s * -0.5, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Forearm (forward)
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 1.05, cy + size * 0.08, size * 0.22, size * 0.38, s * 0.5, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Axe weapon
+    ctx.save();
+    ctx.translate(cx + size * 1.18, cy - size * 0.15);
+    ctx.rotate(-Math.PI * 0.25);
+    ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -size * 0.6); ctx.lineTo(0, size * 0.5); ctx.stroke();
+    ctx.fillStyle = flash ? '#bbb' : '#78909c';
+    ctx.strokeStyle = '#37474f'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.08, -size * 0.6);
+    ctx.quadraticCurveTo(-size * 0.5, -size * 0.4, -size * 0.38, -size * 0.1);
+    ctx.lineTo(size * 0.08, -size * 0.6);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    // Head
+    ctx.fillStyle = flash ? '#ffab80' : '#ef7c4e';
+    ctx.strokeStyle = '#bf360c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.44, size * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Wild hair (spiky)
+    ctx.fillStyle = flash ? '#888' : '#3e2723';
+    for (const [hx, hy, hr] of [[-0.38, -1.0, 0.12], [0, -1.12, 0.14], [0.38, -1.0, 0.12],
+                                  [-0.25, -1.18, 0.1], [0.25, -1.18, 0.1]]) {
+      ctx.beginPath(); ctx.arc(cx + hx * size, cy + hy * size, hr * size, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Cat ears (wild)
+    ctx.fillStyle = flash ? '#ffab80' : '#ef7c4e';
+    ctx.strokeStyle = '#bf360c'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.3, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.3 + size * 0.22), cy - size * 0.98 - size * 0.35);
+      ctx.lineTo(cx + s * size * 0.08, cy - size * 1.08);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Bloodshot rage eyes
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.18, cy - size * 0.68, size * 0.12, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.18, cy - size * 0.68, size * 0.12, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff1744';
+    ctx.beginPath(); ctx.arc(cx - size * 0.18, cy - size * 0.68, size * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.18, cy - size * 0.68, size * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath(); ctx.arc(cx - size * 0.18, cy - size * 0.68, size * 0.03, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.18, cy - size * 0.68, size * 0.03, 0, Math.PI * 2); ctx.fill();
+    // Red veins in eyes
+    ctx.strokeStyle = 'rgba(255,0,0,0.6)'; ctx.lineWidth = 0.8;
+    for (const ox of [-size * 0.18, size * 0.18]) {
+      ctx.beginPath(); ctx.moveTo(cx + ox - size * 0.1, cy - size * 0.66); ctx.lineTo(cx + ox, cy - size * 0.68); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + ox + size * 0.1, cy - size * 0.7); ctx.lineTo(cx + ox, cy - size * 0.68); ctx.stroke();
+    }
+
+    // Screaming mouth
+    ctx.fillStyle = '#111';
+    ctx.beginPath(); ctx.arc(cx, cy - size * 0.54, size * 0.14, 0, Math.PI); ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ── Ice Cat ───────────────────────────────────────────────────
+
+  _drawIceCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Ice crystal aura
+    const iceAura = ctx.createRadialGradient(cx, cy, size * 0.2, cx, cy, size * 1.0);
+    iceAura.addColorStop(0, 'rgba(179,229,252,0.3)');
+    iceAura.addColorStop(1, 'rgba(179,229,252,0)');
+    ctx.fillStyle = iceAura;
+    ctx.beginPath(); ctx.ellipse(cx, cy, size * 1.0, size * 1.0, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Body (crystalline, faceted)
+    const bodyGrad = ctx.createLinearGradient(cx - size * 0.6, cy - size * 0.6, cx + size * 0.6, cy + size * 0.6);
+    bodyGrad.addColorStop(0, flash ? '#e3f2fd' : '#e1f5fe');
+    bodyGrad.addColorStop(0.5, flash ? '#90caf9' : '#81d4fa');
+    bodyGrad.addColorStop(1, flash ? '#42a5f5' : '#29b6f6');
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = '#0277bd'; ctx.lineWidth = 2;
+    // Hexagonal/crystal body shape
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
+      pts.push([cx + Math.cos(a) * size * 0.62, cy + Math.sin(a) * size * 0.65 + size * 0.1]);
+    }
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (const [px, py] of pts.slice(1)) ctx.lineTo(px, py);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Crystal facets
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx, cy - size * 0.55); ctx.lineTo(cx, cy + size * 0.75); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.55, cy + size * 0.1); ctx.lineTo(cx + size * 0.55, cy + size * 0.1); ctx.stroke();
+
+    // Ice shard arms
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#b3e5fc' : '#81d4fa';
+      ctx.strokeStyle = '#0277bd'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.58, cy - size * 0.22);
+      ctx.lineTo(cx + s * size * 0.95, cy - size * 0.48);
+      ctx.lineTo(cx + s * size * 1.05, cy - size * 0.28);
+      ctx.lineTo(cx + s * size * 0.72, cy + size * 0.05);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Snowflake on chest
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2;
+    for (let a = 0; a < Math.PI; a += Math.PI / 3) {
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * size * 0.32, cy + Math.sin(a) * size * 0.32 + size * 0.1);
+      ctx.lineTo(cx - Math.cos(a) * size * 0.32, cy - Math.sin(a) * size * 0.32 + size * 0.1); ctx.stroke();
+    }
+
+    // Head (icy)
+    const headGrad = ctx.createLinearGradient(cx, cy - size * 1.05, cx, cy - size * 0.28);
+    headGrad.addColorStop(0, flash ? '#e3f2fd' : '#e1f5fe');
+    headGrad.addColorStop(1, flash ? '#90caf9' : '#4fc3f7');
+    ctx.fillStyle = headGrad;
+    ctx.strokeStyle = '#0277bd'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.44, size * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Ice spike ears
+    ctx.fillStyle = flash ? '#b3e5fc' : '#81d4fa';
+    ctx.strokeStyle = '#0277bd'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.3, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.3 + size * 0.2), cy - size * 0.98 - size * 0.38);
+      ctx.lineTo(cx + s * size * 0.08, cy - size * 1.06);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Crystal eyes
+    ctx.fillStyle = '#e1f5fe';
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.18, cy - size * 0.68, size * 0.11, size * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.18, cy - size * 0.68, size * 0.11, size * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0288d1';
+    ctx.beginPath(); ctx.arc(cx - size * 0.18, cy - size * 0.68, size * 0.06, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.18, cy - size * 0.68, size * 0.06, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(cx - size * 0.14, cy - size * 0.72, size * 0.03, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.22, cy - size * 0.72, size * 0.03, 0, Math.PI * 2); ctx.fill();
+
+    // Frost breath
+    ctx.strokeStyle = 'rgba(179,229,252,0.6)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.35, cy - size * 0.58); ctx.lineTo(cx + size * 0.58, cy - size * 0.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.35, cy - size * 0.64); ctx.lineTo(cx + size * 0.62, cy - size * 0.64); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.35, cy - size * 0.7); ctx.lineTo(cx + size * 0.56, cy - size * 0.78); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // ── Lightning Cat ─────────────────────────────────────────────
+
+  _drawLightningCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Electric aura
+    for (let i = 3; i >= 1; i--) {
+      ctx.strokeStyle = `rgba(255,235,59,${0.15 * i})`;
+      ctx.lineWidth = i * 4;
+      ctx.beginPath(); ctx.ellipse(cx, cy, size * (0.7 + i * 0.18), size * (0.75 + i * 0.18), 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Body (electric yellow)
+    const bodyGrad = ctx.createRadialGradient(cx - size * 0.2, cy - size * 0.2, 0, cx, cy, size * 0.72);
+    bodyGrad.addColorStop(0, flash ? '#fff9c4' : '#fff176');
+    bodyGrad.addColorStop(1, flash ? '#f9a825' : '#f57f17');
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = '#f57f17'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy + size * 0.1, size * 0.6, size * 0.68, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Lightning bolt markings on body
+    ctx.fillStyle = flash ? '#f57f17' : '#fff176';
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.12, cy - size * 0.28);
+    ctx.lineTo(cx + size * 0.08, cy + size * 0.05);
+    ctx.lineTo(cx - size * 0.04, cy + size * 0.05);
+    ctx.lineTo(cx + size * 0.16, cy + size * 0.42);
+    ctx.lineTo(cx - size * 0.04, cy + size * 0.1);
+    ctx.lineTo(cx + size * 0.1, cy + size * 0.1);
+    ctx.closePath(); ctx.fill();
+
+    // Arms with electric sparks
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#fff9c4' : '#fdd835';
+      ctx.strokeStyle = '#f57f17'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.65, cy - size * 0.05, size * 0.22, size * 0.38, s * 0.25, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Electric sparks at hand
+      ctx.strokeStyle = '#fff9c4'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + s * size * 0.65, cy + size * 0.35);
+        ctx.lineTo(cx + s * size * 0.65 + Math.cos(a) * size * 0.18, cy + size * 0.35 + Math.sin(a) * size * 0.18);
+        ctx.stroke();
+      }
+    }
+
+    // Head
+    ctx.fillStyle = flash ? '#fff9c4' : '#fdd835';
+    ctx.strokeStyle = '#f57f17'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.44, size * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Lightning bolt ears
+    ctx.fillStyle = flash ? '#fdd835' : '#f9a825';
+    ctx.strokeStyle = '#f57f17'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      // Zigzag ear shape
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.28, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.28 + size * 0.12), cy - size * 1.16);
+      ctx.lineTo(cx + s * (size * 0.28 + size * 0.05), cy - size * 1.08);
+      ctx.lineTo(cx + s * (size * 0.28 + size * 0.2), cy - size * 1.3);
+      ctx.lineTo(cx + s * size * 0.1, cy - size * 1.1);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Glowing electric eyes
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.17, cy - size * 0.68, size * 0.13, size * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.17, cy - size * 0.68, size * 0.13, size * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+    const eyeG = ctx.createRadialGradient(cx - size * 0.17, cy - size * 0.68, 0, cx - size * 0.17, cy - size * 0.68, size * 0.13);
+    eyeG.addColorStop(0, '#fff'); eyeG.addColorStop(0.5, '#ffeb3b'); eyeG.addColorStop(1, '#f57f17');
+    ctx.fillStyle = eyeG;
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.17, cy - size * 0.68, size * 0.13, size * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e65100';
+    ctx.beginPath(); ctx.arc(cx - size * 0.17, cy - size * 0.68, size * 0.06, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.17, cy - size * 0.68, size * 0.06, 0, Math.PI * 2); ctx.fill();
+
+    // Ambient lightning bolts
+    ctx.strokeStyle = '#fff9c4'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    const drawBolt = (x, y, scale) => {
+      ctx.beginPath(); ctx.moveTo(x, y);
+      ctx.lineTo(x + scale * 0.3, y + scale * 0.4);
+      ctx.lineTo(x + scale * 0.1, y + scale * 0.4);
+      ctx.lineTo(x + scale * 0.4, y + scale * 0.8);
+      ctx.stroke();
+    };
+    drawBolt(cx - size * 0.85, cy - size * 0.6, size * 0.42);
+    drawBolt(cx + size * 0.68, cy - size * 0.55, size * 0.35);
+
+    ctx.restore();
+  }
+
+  // ── Priest Cat ────────────────────────────────────────────────
+
+  _drawPriestCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Holy glow
+    const holyGlow = ctx.createRadialGradient(cx, cy - size * 0.5, 0, cx, cy - size * 0.5, size * 1.1);
+    holyGlow.addColorStop(0, 'rgba(255,249,196,0.25)');
+    holyGlow.addColorStop(1, 'rgba(255,249,196,0)');
+    ctx.fillStyle = holyGlow;
+    ctx.beginPath(); ctx.ellipse(cx, cy, size * 1.1, size * 1.1, 0, 0, Math.PI * 2); ctx.fill();
+
+    // White/gold vestments
+    ctx.fillStyle = flash ? '#f5f5f5' : '#fafafa';
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.52, cy + size * 0.95);
+    ctx.lineTo(cx - size * 0.42, cy - size * 0.32);
+    ctx.quadraticCurveTo(cx, cy - size * 0.42, cx + size * 0.42, cy - size * 0.32);
+    ctx.lineTo(cx + size * 0.52, cy + size * 0.95);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Gold cross on vestment
+    ctx.fillStyle = flash ? '#f9a825' : '#fdd835';
+    ctx.beginPath(); ctx.rect(cx - size * 0.04, cy - size * 0.15, size * 0.08, size * 0.52); ctx.fill();
+    ctx.beginPath(); ctx.rect(cx - size * 0.2, cy + size * 0.06, size * 0.4, size * 0.08); ctx.fill();
+    // Gold trim
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.52, cy + size * 0.95); ctx.lineTo(cx, cy + size * 0.55); ctx.lineTo(cx + size * 0.52, cy + size * 0.95); ctx.stroke();
+
+    // Arms holding staff
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.52, cy - size * 0.1, size * 0.2, size * 0.36, s * 0.2, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Holy staff (right hand)
+    ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.52, cy + size * 0.6); ctx.lineTo(cx + size * 0.6, cy - size * 1.35); ctx.stroke();
+    // Cross at top of staff
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 4;
+    ctx.lineCap = 'square';
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.6, cy - size * 1.35); ctx.lineTo(cx + size * 0.6, cy - size * 0.9); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.4, cy - size * 1.18); ctx.lineTo(cx + size * 0.8, cy - size * 1.18); ctx.stroke();
+    // Staff orb
+    const staffOrb = ctx.createRadialGradient(cx + size * 0.6, cy - size * 1.38, 0, cx + size * 0.6, cy - size * 1.38, size * 0.16);
+    staffOrb.addColorStop(0, '#fff9c4'); staffOrb.addColorStop(1, '#fdd835');
+    ctx.fillStyle = staffOrb;
+    ctx.strokeStyle = '#f9a825'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx + size * 0.6, cy - size * 1.4, size * 0.16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Head
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.42, size * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Mitre (bishop hat)
+    ctx.fillStyle = flash ? '#f5f5f5' : '#fafafa';
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.34, cy - size * 0.96);
+    ctx.quadraticCurveTo(cx - size * 0.28, cy - size * 1.4, cx, cy - size * 1.55);
+    ctx.quadraticCurveTo(cx + size * 0.28, cy - size * 1.4, cx + size * 0.34, cy - size * 0.96);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Hat band
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.34, cy - size * 0.96); ctx.lineTo(cx + size * 0.34, cy - size * 0.96); ctx.stroke();
+    // Cross on hat
+    ctx.fillStyle = '#fdd835';
+    ctx.beginPath(); ctx.rect(cx - size * 0.03, cy - size * 1.42, size * 0.06, size * 0.32); ctx.fill();
+    ctx.beginPath(); ctx.rect(cx - size * 0.14, cy - size * 1.28, size * 0.28, size * 0.06); ctx.fill();
+
+    // Cat ears tucked under hat
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 1.5;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.28, cy - size * 0.96);
+      ctx.lineTo(cx + s * (size * 0.28 + size * 0.12), cy - size * 0.96 - size * 0.18);
+      ctx.lineTo(cx + s * size * 0.1, cy - size * 1.02);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Gentle eyes
+    ctx.fillStyle = '#4a148c';
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.16, cy - size * 0.68, size * 0.09, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.16, cy - size * 0.68, size * 0.09, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fdd835'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy - size * 0.56, size * 0.12, 0, Math.PI); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // ── Gladiator Cat ─────────────────────────────────────────────
+
+  _drawGladiatorCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Sandal boots
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#d4a470' : '#a0522d';
+      ctx.strokeStyle = '#6d3410'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.24, cy + size * 0.88, size * 0.22, size * 0.18, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Sandal straps
+      ctx.strokeStyle = '#6d3410'; ctx.lineWidth = 1.5;
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath(); ctx.moveTo(cx + s * size * (0.24 - 0.14 + i * 0.14), cy + size * 0.75);
+        ctx.lineTo(cx + s * size * (0.24 - 0.14 + i * 0.14), cy + size * 0.88); ctx.stroke();
+      }
+    }
+
+    // Leg greaves
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = flash ? '#c0c0c0' : '#bdbdbd';
+      ctx.strokeStyle = '#757575'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx + s * size * 0.24, cy + size * 0.62, size * 0.2, size * 0.3, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Loin cloth / pteruges (skirt strips)
+    ctx.fillStyle = flash ? '#eeeeee' : '#f5f5f5';
+    ctx.strokeStyle = '#9e9e9e'; ctx.lineWidth = 1.5;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cx + i * size * 0.14 - size * 0.04, cy + size * 0.26);
+      ctx.lineTo(cx + i * size * 0.14 - size * 0.04, cy + size * 0.58);
+      ctx.lineTo(cx + i * size * 0.14 + size * 0.04, cy + size * 0.58);
+      ctx.lineTo(cx + i * size * 0.14 + size * 0.04, cy + size * 0.26);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Cuirass (chest armor)
+    ctx.fillStyle = flash ? '#c0c0c0' : '#bdbdbd';
+    ctx.strokeStyle = '#757575'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.05, size * 0.55, size * 0.55, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Muscle lines on cuirass
+    ctx.strokeStyle = '#9e9e9e'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(cx - size * 0.2, cy - size * 0.1, size * 0.22, size * 0.18, 0.3, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx + size * 0.2, cy - size * 0.1, size * 0.22, size * 0.18, -0.3, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy - size * 0.28); ctx.lineTo(cx, cy + size * 0.22); ctx.stroke();
+
+    // Large shield (left arm)
+    ctx.fillStyle = flash ? '#c62828' : '#c62828';
+    ctx.strokeStyle = '#7f0000'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.92, cy - size * 0.6);
+    ctx.lineTo(cx - size * 1.05, cy + size * 0.08);
+    ctx.quadraticCurveTo(cx - size * 1.02, cy + size * 0.52, cx - size * 0.82, cy + size * 0.6);
+    ctx.lineTo(cx - size * 0.7, cy + size * 0.08);
+    ctx.lineTo(cx - size * 0.78, cy - size * 0.6);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Shield boss
+    ctx.fillStyle = '#fdd835'; ctx.strokeStyle = '#f57f17'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx - size * 0.88, cy + size * 0.05, size * 0.12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Shield eagle emblem
+    ctx.fillStyle = '#fdd835';
+    ctx.font = `${size * 0.22}px serif`; ctx.textAlign = 'center';
+    ctx.fillText('🦅', cx - size * 0.88, cy - size * 0.2);
+
+    // Gladius sword (right arm)
+    ctx.save();
+    ctx.translate(cx + size * 0.62, cy - size * 0.32);
+    ctx.rotate(Math.PI * 0.12);
+    ctx.strokeStyle = '#e0e0e0'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, size * 0.2); ctx.lineTo(0, -size * 0.65); ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(size * 0.04, size * 0.15); ctx.lineTo(size * 0.04, -size * 0.58); ctx.stroke();
+    ctx.fillStyle = '#8d6e63'; ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(0, size * 0.22, size * 0.16, size * 0.07, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-size * 0.07, size * 0.22, size * 0.14, size * 0.3); ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    // Head
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    ctx.strokeStyle = '#757575'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.62, size * 0.42, size * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Gladiator helmet (galea with crest)
+    ctx.fillStyle = flash ? '#bdbdbd' : '#9e9e9e';
+    ctx.strokeStyle = '#616161'; ctx.lineWidth = 2;
+    // Bowl
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.82, size * 0.46, size * 0.3, 0, Math.PI, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Neck guard
+    ctx.beginPath(); ctx.rect(cx - size * 0.42, cy - size * 0.58, size * 0.84, size * 0.1); ctx.fill(); ctx.stroke();
+    // Cheek guards
+    ctx.beginPath(); ctx.rect(cx - size * 0.42, cy - size * 0.78, size * 0.12, size * 0.2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(cx + size * 0.3, cy - size * 0.78, size * 0.12, size * 0.2); ctx.fill(); ctx.stroke();
+    // Crest (plume)
+    ctx.fillStyle = '#c62828';
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath(); ctx.ellipse(cx + i * size * 0.14, cy - size * 1.08, size * 0.08, size * 0.22, i * 0.3, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Cat ears tucked in helmet
+    ctx.fillStyle = flash ? '#ffe0b2' : '#ffccbc';
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.35, cy - size * 0.96);
+      ctx.lineTo(cx + s * (size * 0.35 + size * 0.1), cy - size * 0.96 - size * 0.16);
+      ctx.lineTo(cx + s * size * 0.12, cy - size * 1.02);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Fierce eyes through visor
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath(); ctx.arc(cx - size * 0.16, cy - size * 0.7, size * 0.07, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.16, cy - size * 0.7, size * 0.07, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ── Shaman Cat ────────────────────────────────────────────────
+
+  _drawShamanCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Nature aura (green swirls)
+    ctx.strokeStyle = 'rgba(76,175,80,0.3)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const d = size * 0.85;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * d * 0.4, cy + Math.sin(a) * d * 0.4 - size * 0.1, size * 0.18, a, a + Math.PI * 1.5);
+      ctx.stroke();
+    }
+
+    // Robes (earthy green)
+    ctx.fillStyle = flash ? '#558b2f' : '#33691e';
+    ctx.strokeStyle = '#1b5e20'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.55, cy + size * 0.95);
+    ctx.lineTo(cx - size * 0.46, cy - size * 0.3);
+    ctx.quadraticCurveTo(cx, cy - size * 0.42, cx + size * 0.46, cy - size * 0.3);
+    ctx.lineTo(cx + size * 0.55, cy + size * 0.95);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Robe bone/tooth trim
+    ctx.fillStyle = '#f5f5f5'; ctx.strokeStyle = '#bdbdbd'; ctx.lineWidth = 1;
+    for (let i = -3; i <= 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cx + i * size * 0.15, cy + size * 0.95);
+      ctx.lineTo(cx + i * size * 0.15 - size * 0.06, cy + size * 0.82);
+      ctx.lineTo(cx + i * size * 0.15 + size * 0.06, cy + size * 0.82);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Totem staff (left hand)
+    ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.5, cy + size * 0.85); ctx.lineTo(cx - size * 0.6, cy - size * 1.4); ctx.stroke();
+    // Totem top — stacked faces
+    for (const [ty, tcol] of [[cy - size * 1.4, '#ef9a9a'], [cy - size * 1.1, '#a5d6a7'], [cy - size * 0.8, '#81d4fa']]) {
+      ctx.fillStyle = tcol; ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.rect(cx - size * 0.72, ty - size * 0.15, size * 0.24, size * 0.28); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1a1a1a';
+      ctx.beginPath(); ctx.arc(cx - size * 0.68, ty - size * 0.04, size * 0.04, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx - size * 0.55, ty - size * 0.04, size * 0.04, 0, Math.PI * 2); ctx.fill();
+    }
+    // Feathers on totem
+    ctx.fillStyle = '#ff8f00';
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cx - size * 0.72 + i * size * 0.1, cy - size * 1.55, size * 0.05, size * 0.2, i * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Bone necklace
+    ctx.strokeStyle = '#f5f5f5'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy - size * 0.45, size * 0.32, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+    ctx.fillStyle = '#f5f5f5'; ctx.strokeStyle = '#9e9e9e'; ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) {
+      const a = Math.PI * 0.15 + (i / 4) * Math.PI * 0.7;
+      ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * size * 0.32, cy - size * 0.45 + Math.sin(a) * size * 0.32, size * 0.04, size * 0.06, a, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Head
+    ctx.fillStyle = flash ? '#c8a470' : '#a0804a';
+    ctx.strokeStyle = '#6d4c20'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.65, size * 0.42, size * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Headdress (elaborate)
+    ctx.fillStyle = flash ? '#558b2f' : '#2e7d32';
+    ctx.strokeStyle = '#1b5e20'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.94, size * 0.48, size * 0.2, 0, Math.PI, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Headdress feathers
+    const featherColors = ['#ef5350', '#ff9800', '#fdd835', '#4caf50', '#29b6f6', '#7c4dff'];
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI * (0.2 + i * 0.12);
+      ctx.fillStyle = featherColors[i];
+      ctx.beginPath();
+      ctx.ellipse(cx + Math.cos(a) * size * 0.48, cy - size * 0.94 + Math.sin(a) * size * 0.2 - size * 0.32, size * 0.06, size * 0.3, a - Math.PI * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Cat ears under headdress
+    ctx.fillStyle = flash ? '#c8a470' : '#a0804a';
+    ctx.strokeStyle = '#6d4c20'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.3, cy - size * 0.98);
+      ctx.lineTo(cx + s * (size * 0.3 + size * 0.15), cy - size * 0.98 - size * 0.24);
+      ctx.lineTo(cx + s * size * 0.1, cy - size * 1.07);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Tribal face paint
+    ctx.strokeStyle = '#1b5e20'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.3, cy - size * 0.7); ctx.lineTo(cx - size * 0.12, cy - size * 0.68); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.12, cy - size * 0.68); ctx.lineTo(cx + size * 0.3, cy - size * 0.7); ctx.stroke();
+
+    // Eyes (amber)
+    ctx.fillStyle = '#ff8f00';
+    ctx.beginPath(); ctx.arc(cx - size * 0.15, cy - size * 0.68, size * 0.08, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.15, cy - size * 0.68, size * 0.08, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath(); ctx.arc(cx - size * 0.15, cy - size * 0.68, size * 0.04, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.15, cy - size * 0.68, size * 0.04, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ── Dark Mage Cat ─────────────────────────────────────────────
+
+  _drawDarkMageCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+    if (unit.side === 'enemy') { ctx.scale(-1, 1); ctx.translate(-2 * unit.x, 0); }
+
+    // Dark void aura (rotating)
+    for (let i = 4; i >= 1; i--) {
+      const auraGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * (0.6 + i * 0.2));
+      auraGrad.addColorStop(0, `rgba(63,0,120,${0.12 * i})`);
+      auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = auraGrad;
+      ctx.beginPath(); ctx.ellipse(cx, cy, size * (0.6 + i * 0.2), size * (0.6 + i * 0.2), 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Dark flowing robes
+    ctx.fillStyle = flash ? '#283593' : '#1a237e';
+    ctx.strokeStyle = '#0d0d3d'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.6, cy + size * 0.95);
+    ctx.lineTo(cx - size * 0.5, cy - size * 0.3);
+    ctx.quadraticCurveTo(cx, cy - size * 0.44, cx + size * 0.5, cy - size * 0.3);
+    ctx.lineTo(cx + size * 0.6, cy + size * 0.95);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Silver rune markings
+    ctx.strokeStyle = 'rgba(180,180,220,0.5)'; ctx.lineWidth = 1.2;
+    const runes = [[cx - size * 0.28, cy + size * 0.1], [cx + size * 0.1, cy + size * 0.4], [cx - size * 0.1, cy + size * 0.72]];
+    for (const [rx, ry] of runes) {
+      ctx.beginPath(); ctx.arc(rx, ry, size * 0.1, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rx - size * 0.1, ry); ctx.lineTo(rx + size * 0.1, ry); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rx, ry - size * 0.1); ctx.lineTo(rx, ry + size * 0.1); ctx.stroke();
+    }
+
+    // Shadow tendrils from cloak
+    ctx.strokeStyle = 'rgba(63,0,120,0.6)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (const [tx, ty, tc] of [[-0.7, 0.85, -0.3], [0.7, 0.85, 0.3], [-0.3, 0.95, -0.5], [0.3, 0.95, 0.5]]) {
+      ctx.beginPath(); ctx.moveTo(cx + tx * size, cy + ty * size);
+      ctx.quadraticCurveTo(cx + tx * size + tc * size * 0.4, cy + size * 1.2, cx + tx * size + tc * size * 0.2, cy + size * 1.4);
+      ctx.stroke();
+    }
+
+    // Dark orb floating at left hand
+    const orbX = cx - size * 0.72, orbY = cy - size * 0.2;
+    const darkOrb = ctx.createRadialGradient(orbX, orbY, 0, orbX, orbY, size * 0.28);
+    darkOrb.addColorStop(0, '#9c27b0'); darkOrb.addColorStop(0.5, '#4a148c'); darkOrb.addColorStop(1, '#0d0d3d');
+    ctx.fillStyle = darkOrb;
+    ctx.strokeStyle = '#ce93d8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(orbX, orbY, size * 0.28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Orb crack pattern
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(orbX - size * 0.15, orbY - size * 0.12); ctx.lineTo(orbX, orbY + size * 0.08); ctx.lineTo(orbX + size * 0.12, orbY - size * 0.06); ctx.stroke();
+    // Orb glow
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(orbX - size * 0.1, orbY - size * 0.1, size * 0.06, 0, Math.PI * 2); ctx.fill();
+    // Dark stars orbiting orb
+    ctx.fillStyle = '#e1bee7';
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      ctx.beginPath(); ctx.arc(orbX + Math.cos(a) * size * 0.36, orbY + Math.sin(a) * size * 0.36, size * 0.04, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Dark staff (right hand, elegant)
+    ctx.strokeStyle = '#0d0d3d'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.5, cy + size * 0.85); ctx.lineTo(cx + size * 0.62, cy - size * 1.35); ctx.stroke();
+    ctx.strokeStyle = '#9c27b0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.5, cy + size * 0.85); ctx.lineTo(cx + size * 0.62, cy - size * 1.35); ctx.stroke();
+    // Moon crescent at top
+    ctx.fillStyle = flash ? '#9c27b0' : '#1a237e'; ctx.strokeStyle = '#ce93d8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx + size * 0.62, cy - size * 1.42, size * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = flash ? '#333' : '#0d0d3d';
+    ctx.beginPath(); ctx.arc(cx + size * 0.72, cy - size * 1.48, size * 0.18, 0, Math.PI * 2); ctx.fill();
+
+    // Head
+    ctx.fillStyle = flash ? '#c5cae9' : '#b0bec5';
+    ctx.strokeStyle = '#0d0d3d'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 0.62, size * 0.42, size * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Long dark hair
+    ctx.fillStyle = flash ? '#283593' : '#090920';
+    ctx.strokeStyle = '#0d0d3d'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.4, cy - size * 0.72);
+    ctx.quadraticCurveTo(cx - size * 0.55, cy, cx - size * 0.48, cy + size * 0.5);
+    ctx.quadraticCurveTo(cx - size * 0.35, cy + size * 0.3, cx - size * 0.32, cy - size * 0.72);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx + size * 0.1, cy - size * 0.98);
+    ctx.quadraticCurveTo(cx + size * 0.5, cy - size * 0.6, cx + size * 0.45, cy + size * 0.1);
+    ctx.quadraticCurveTo(cx + size * 0.32, cy - size * 0.1, cx + size * 0.28, cy - size * 0.98);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Dark wizard crown
+    ctx.fillStyle = flash ? '#4a148c' : '#1a237e';
+    ctx.strokeStyle = '#ce93d8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.rect(cx - size * 0.44, cy - size * 0.98, size * 0.88, size * 0.12); ctx.fill(); ctx.stroke();
+    // Crown points with dark gems
+    for (const [px, gc] of [[-0.28, '#9c27b0'], [0, '#7b1fa2'], [0.28, '#9c27b0']]) {
+      ctx.fillStyle = flash ? '#4a148c' : '#1a237e';
+      ctx.beginPath();
+      ctx.moveTo(cx + px * size - size * 0.1, cy - size * 0.98);
+      ctx.lineTo(cx + px * size, cy - size * 1.22);
+      ctx.lineTo(cx + px * size + size * 0.1, cy - size * 0.98);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = gc;
+      ctx.beginPath(); ctx.arc(cx + px * size, cy - size * 1.12, size * 0.06, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Cat ears framed by hair
+    ctx.fillStyle = flash ? '#c5cae9' : '#9fa8da';
+    ctx.strokeStyle = '#0d0d3d'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.25, cy - size * 0.94);
+      ctx.lineTo(cx + s * (size * 0.25 + size * 0.15), cy - size * 0.94 - size * 0.26);
+      ctx.lineTo(cx + s * size * 0.08, cy - size * 1.02);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Glowing violet eyes
+    for (const ox of [-size * 0.17, size * 0.17]) {
+      const eg = ctx.createRadialGradient(cx + ox, cy - size * 0.65, 0, cx + ox, cy - size * 0.65, size * 0.14);
+      eg.addColorStop(0, '#ffffff'); eg.addColorStop(0.4, '#ce93d8'); eg.addColorStop(1, 'rgba(103,0,180,0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath(); ctx.arc(cx + ox, cy - size * 0.65, size * 0.14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7b1fa2';
+      ctx.beginPath(); ctx.arc(cx + ox, cy - size * 0.65, size * 0.06, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Thin cold mouth
+    ctx.strokeStyle = '#9c27b0'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.14, cy - size * 0.52); ctx.lineTo(cx + size * 0.14, cy - size * 0.52); ctx.stroke();
+
+    ctx.restore();
+  }
+
   // ── Generic emoji unit ────────────────────────────────────────
 
   _drawGenericUnit(unit, size) {

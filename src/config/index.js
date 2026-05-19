@@ -71,6 +71,22 @@ const CAT_TYPES = [
   { id: 'gecko',      name: 'Gecko Cat',       icon: '🦎',  cost: 20, cooldown: 2.2, hp: 95,  speed: 72,  damage: 28, range: 0,   attackType: 'melee', color: '#4caf50', drawFn: 'geckoCat',      marketPrice: 175 },
   { id: 'ghost',      name: 'Ghost Cat',       icon: '👻',  cost: 22, cooldown: 2.8, hp: 70,  speed: 58,  damage: 32, range: 180, attackType: 'laser', color: '#eeeeee', drawFn: 'ghostCat',      marketPrice: 195 },
   { id: 'strong',     name: 'Strong Cat',      icon: '🏋️', cost: 38, cooldown: 4.5, hp: 380, speed: 28,  damage: 68, range: 0,   attackType: 'melee', color: '#ff7043', drawFn: 'strongCat',     marketPrice: 370 },
+  // ── Uber-style anime RPG cats ──
+  { id: 'samurai',    name: 'Samurai Cat',     icon: '⚔️',  cost: 40, cooldown: 4.5, hp: 350, speed: 38,  damage: 72, range: 0,   attackType: 'melee', color: '#b71c1c', drawFn: 'samuraiCat',    marketPrice: 400 },
+  { id: 'archer',     name: 'Archer Cat',      icon: '🏹',  cost: 26, cooldown: 2.8, hp: 100, speed: 48,  damage: 40, range: 280, attackType: 'laser', color: '#4e342e', drawFn: 'archerCat',     marketPrice: 230 },
+  { id: 'wizard',     name: 'Wizard Cat',      icon: '🧙',  cost: 34, cooldown: 4.0, hp: 130, speed: 38,  damage: 65, range: 250, attackType: 'laser', color: '#4a148c', drawFn: 'wizardCat',     marketPrice: 320 },
+  { id: 'angel2',     name: 'Angel Cat',       icon: '😇',  cost: 45, cooldown: 5.5, hp: 220, speed: 44,  damage: 60, range: 240, attackType: 'laser', color: '#fff9c4', drawFn: 'angelCat',      marketPrice: 450 },
+  { id: 'demon',      name: 'Demon Cat',       icon: '😈',  cost: 48, cooldown: 5.0, hp: 280, speed: 42,  damage: 78, range: 0,   attackType: 'melee', color: '#880e4f', drawFn: 'demonCat',      marketPrice: 490 },
+  { id: 'cowboy',     name: 'Cowboy Cat',      icon: '🤠',  cost: 24, cooldown: 2.5, hp: 110, speed: 60,  damage: 35, range: 220, attackType: 'laser', color: '#8d6e63', drawFn: 'cowboyCat',     marketPrice: 210 },
+  { id: 'robot',      name: 'Robot Cat',       icon: '🤖',  cost: 50, cooldown: 6.0, hp: 600, speed: 22,  damage: 85, range: 0,   attackType: 'melee', color: '#37474f', drawFn: 'robotCat',      isBig: true, marketPrice: 520 },
+  { id: 'scythe',     name: 'Scythe Cat',      icon: '💀',  cost: 38, cooldown: 4.2, hp: 160, speed: 46,  damage: 88, range: 0,   attackType: 'melee', color: '#212121', drawFn: 'scytheCat',     marketPrice: 390 },
+  { id: 'berserker',  name: 'Berserker Cat',   icon: '😡',  cost: 32, cooldown: 3.0, hp: 190, speed: 80,  damage: 55, range: 0,   attackType: 'melee', color: '#bf360c', drawFn: 'berserkerCat',  marketPrice: 300 },
+  { id: 'icecat',     name: 'Ice Cat',         icon: '🧊',  cost: 30, cooldown: 3.5, hp: 150, speed: 36,  damage: 45, range: 200, attackType: 'laser', color: '#b3e5fc', drawFn: 'iceCat',        marketPrice: 270 },
+  { id: 'lightning',  name: 'Lightning Cat',   icon: '⚡',  cost: 28, cooldown: 2.0, hp: 90,  speed: 88,  damage: 50, range: 240, attackType: 'laser', color: '#f9a825', drawFn: 'lightningCat',  marketPrice: 250 },
+  { id: 'priest',     name: 'Priest Cat',      icon: '🙏',  cost: 35, cooldown: 4.8, hp: 170, speed: 32,  damage: 55, range: 260, attackType: 'laser', color: '#fce4ec', drawFn: 'priestCat',     marketPrice: 340 },
+  { id: 'gladiator',  name: 'Gladiator Cat',   icon: '🛡️', cost: 42, cooldown: 4.0, hp: 420, speed: 30,  damage: 60, range: 0,   attackType: 'melee', color: '#c62828', drawFn: 'gladiatorCat',  marketPrice: 430 },
+  { id: 'shaman',     name: 'Shaman Cat',      icon: '🪄',  cost: 28, cooldown: 3.8, hp: 110, speed: 40,  damage: 52, range: 230, attackType: 'laser', color: '#1b5e20', drawFn: 'shamanCat',     marketPrice: 260 },
+  { id: 'darkmage',   name: 'Dark Mage Cat',   icon: '🌙',  cost: 44, cooldown: 5.2, hp: 155, speed: 44,  damage: 82, range: 270, attackType: 'laser', color: '#1a237e', drawFn: 'darkMageCat',   marketPrice: 470 },
 ];
 
 const ENEMY_TYPES = [
