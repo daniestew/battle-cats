@@ -103,6 +103,17 @@ const CAT_TYPES = [
   { id: 'flower',     name: 'Flower Cat',      icon: '🌸',  cost: 18, cooldown: 2.0, hp: 80,  speed: 52,  damage: 24, range: 180, attackType: 'laser', color: '#f48fb1', drawFn: 'flowerCat',     marketPrice: 150 },
   { id: 'punk',       name: 'Punk Cat',        icon: '🤘',  cost: 22, cooldown: 2.0, hp: 100, speed: 78,  damage: 32, range: 0,   attackType: 'melee', color: '#311b92', drawFn: 'punkCat',       marketPrice: 195 },
   { id: 'sumo2',      name: 'Grand Sumo Cat',  icon: '🥇',  cost: 58, cooldown: 7.0, hp: 750, speed: 14,  damage: 95, range: 0,   attackType: 'melee', color: '#e65100', drawFn: 'grandSumoCat',  isBig: true, marketPrice: 580 },
+  // ── Image-inspired cats ──
+  { id: 'supercat',   name: 'Super Cat',       icon: '🦸',  cost: 30, cooldown: 2.5, hp: 220, speed: 95,  damage: 45, range: 0,   attackType: 'melee', color: '#f5f5f5', drawFn: 'superCat',      marketPrice: 280 },
+  { id: 'seraph',     name: 'Seraph Cat',      icon: '🔱',  cost: 65, cooldown: 8.0, hp: 480, speed: 32,  damage:110, range: 280, attackType: 'laser', color: '#fff9c4', drawFn: 'seraphCat',     isBig: true, marketPrice: 750 },
+  { id: 'battery',    name: 'Battery Cat',     icon: '🔋',  cost: 12, cooldown: 1.2, hp: 160, speed: 25,  damage: 12, range: 0,   attackType: 'melee', color: '#43a047', drawFn: 'batteryCat',    marketPrice: 100 },
+  { id: 'cancat',     name: 'Can Cat',         icon: '🥫',  cost: 20, cooldown: 2.0, hp: 280, speed: 28,  damage: 22, range: 0,   attackType: 'melee', color: '#78909c', drawFn: 'canCat',        marketPrice: 160 },
+  { id: 'crazedcat',  name: 'Crazed Cat',      icon: '😤',  cost: 28, cooldown: 2.2, hp: 180, speed: 85,  damage: 38, range: 0,   attackType: 'melee', color: '#212121', drawFn: 'crazedCat',     marketPrice: 240 },
+  { id: 'spacecadet', name: 'Space Cat',       icon: '🚀',  cost: 35, cooldown: 4.5, hp: 200, speed: 58,  damage: 62, range: 260, attackType: 'laser', color: '#263238', drawFn: 'spaceCat',      marketPrice: 330 },
+  { id: 'fisherman',  name: 'Fisherman Cat',   icon: '🎣',  cost: 22, cooldown: 3.0, hp: 100, speed: 36,  damage: 36, range: 230, attackType: 'laser', color: '#0277bd', drawFn: 'fishermanCat',  marketPrice: 195 },
+  { id: 'tropical',   name: 'Tropical Cat',    icon: '🌴',  cost: 18, cooldown: 2.2, hp: 90,  speed: 60,  damage: 25, range: 160, attackType: 'laser', color: '#ff8f00', drawFn: 'tropicalCat',   marketPrice: 160 },
+  { id: 'soccer',     name: 'Soccer Cat',      icon: '⚽',  cost: 20, cooldown: 1.8, hp: 110, speed: 72,  damage: 30, range: 0,   attackType: 'melee', color: '#1b5e20', drawFn: 'soccerCat',     marketPrice: 175 },
+  { id: 'octopus',    name: 'Octopus Cat',     icon: '🐙',  cost: 32, cooldown: 3.5, hp: 190, speed: 34,  damage: 44, range: 0,   attackType: 'melee', color: '#e91e63', drawFn: 'octopusCat',    marketPrice: 270 },
 ];
 
 const ENEMY_TYPES = [
