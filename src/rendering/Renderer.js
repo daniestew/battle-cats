@@ -1405,6 +1405,335 @@ class Renderer {
     ctx.restore();
   }
 
+  // ── Axe Cat ──────────────────────────────────────────────────
+
+  _drawAxeCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const rw = size * 1.1, rh = size * 0.88;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    ctx.save();
+
+    // Ears
+    ctx.fillStyle = flash ? '#ccc' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.45, cy - rh * 0.72);
+      ctx.lineTo(cx + s * (rw * 0.45 + rw * 0.22), cy - rh * 0.72 - rh * 0.38);
+      ctx.lineTo(cx + s * rw * 0.14, cy - rh * 0.86);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Body
+    ctx.fillStyle = flash ? '#eee' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Axe handle
+    const axX = cx + dir * rw * 0.75, axY = cy + rh * 0.1;
+    ctx.strokeStyle = '#7a4a10'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(axX, axY + rh * 0.5); ctx.lineTo(axX, axY - rh * 0.85); ctx.stroke();
+    // Axe head
+    ctx.fillStyle = flash ? '#aaa' : '#b0c4de'; ctx.strokeStyle = '#555'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(axX, axY - rh * 0.85);
+    ctx.lineTo(axX + dir * rw * 0.38, axY - rh * 0.62);
+    ctx.lineTo(axX + dir * rw * 0.3, axY - rh * 0.2);
+    ctx.lineTo(axX, axY - rh * 0.35);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.lineCap = 'butt';
+
+    // Face
+    ctx.fillStyle = '#222';
+    const eyeY = cy - rh * 0.12, er = size * 0.1;
+    ctx.beginPath(); ctx.arc(cx - rw * 0.26, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + rw * 0.26, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#222'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(cx, eyeY + er * 1.5, rw * 0.15, 0.2, Math.PI - 0.2); ctx.stroke();
+    const ny = eyeY + er * 0.8;
+    for (const ox of [-3, 3, 0]) { ctx.beginPath(); ctx.arc(cx + ox, ny + (ox === 0 ? 4 : 0), 2.2, 0, Math.PI * 2); ctx.fill(); }
+
+    // Paw spikes
+    const sy = cy + rh * 0.88;
+    ctx.fillStyle = flash ? '#eee' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 5; i++) {
+      const sx = cx - rw * 0.9 + (rw * 1.8 / 4) * i;
+      ctx.beginPath(); ctx.moveTo(sx - 6, sy); ctx.lineTo(sx, sy + 13); ctx.lineTo(sx + 6, sy); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(127,219,255,0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Bird Cat ─────────────────────────────────────────────────
+
+  _drawBirdCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size * 0.8;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    const body  = flash ? '#ddd' : '#fff';
+    ctx.save();
+
+    // Wings (behind body)
+    ctx.fillStyle = flash ? '#bbb' : '#e8f4ff'; ctx.strokeStyle = '#aac'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.bezierCurveTo(cx + s * size * 1.4, cy - size * 0.4, cx + s * size * 1.6, cy + size * 0.6, cx + s * size * 0.6, cy + size * 0.5);
+      ctx.quadraticCurveTo(cx + s * size * 0.3, cy + size * 0.7, cx, cy + size * 0.4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Body
+    ctx.fillStyle = body; ctx.strokeStyle = '#555'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, size * 0.72, size * 0.9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Ears (small cat ears on top)
+    ctx.fillStyle = body; ctx.strokeStyle = '#555'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * size * 0.28, cy - size * 0.78);
+      ctx.lineTo(cx + s * size * 0.48, cy - size * 1.08);
+      ctx.lineTo(cx + s * size * 0.1,  cy - size * 0.9);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Beak
+    ctx.fillStyle = '#f5a623';
+    ctx.beginPath();
+    ctx.moveTo(cx + dir * size * 0.1, cy - size * 0.08);
+    ctx.lineTo(cx + dir * size * 0.5, cy);
+    ctx.lineTo(cx + dir * size * 0.1, cy + size * 0.1);
+    ctx.closePath(); ctx.fill();
+
+    // Eyes
+    ctx.fillStyle = '#222';
+    ctx.beginPath(); ctx.arc(cx - size * 0.2, cy - size * 0.2, size * 0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + size * 0.2, cy - size * 0.2, size * 0.1, 0, Math.PI * 2); ctx.fill();
+
+    // Feet
+    ctx.strokeStyle = '#f5a623'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (const s of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(cx + s * size * 0.22, cy + size * 0.9); ctx.lineTo(cx + s * size * 0.22, cy + size * 1.18); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + s * size * 0.22, cy + size * 1.18); ctx.lineTo(cx + s * (size * 0.22 + 10), cy + size * 1.18 - 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + s * size * 0.22, cy + size * 1.18); ctx.lineTo(cx + s * (size * 0.22 - 6), cy + size * 1.18 - 5); ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(127,219,255,0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, size * 0.76, size * 0.94, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Fish Cat ─────────────────────────────────────────────────
+
+  _drawFishCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    const body  = flash ? '#cce' : '#d0e8ff';
+    ctx.save();
+
+    // Tail fin
+    ctx.fillStyle = flash ? '#aac' : '#a0c8f0'; ctx.strokeStyle = '#336'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx - dir * size * 0.9, cy);
+    ctx.lineTo(cx - dir * size * 1.6, cy - size * 0.5);
+    ctx.lineTo(cx - dir * size * 1.55, cy + size * 0.5);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Body
+    ctx.fillStyle = body; ctx.strokeStyle = '#336'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, size * 1.15, size * 0.82, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Dorsal fin
+    ctx.fillStyle = flash ? '#aac' : '#a0c8f0'; ctx.strokeStyle = '#336'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.3, cy - size * 0.8);
+    ctx.lineTo(cx, cy - size * 1.4);
+    ctx.lineTo(cx + size * 0.3, cy - size * 0.8);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Mouth (open, facing direction of travel)
+    ctx.fillStyle = '#ffaaaa'; ctx.strokeStyle = '#336'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(cx + dir * size * 0.85, cy + size * 0.05, size * 0.28, -Math.PI * 0.2, Math.PI * 0.4);
+    ctx.lineTo(cx + dir * size * 0.85, cy + size * 0.05);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Teeth
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 3; i++) {
+      const tx = cx + dir * (size * 0.72 + i * 8);
+      ctx.beginPath(); ctx.moveTo(tx, cy - size * 0.06); ctx.lineTo(tx + 4, cy + size * 0.1); ctx.lineTo(tx + 8, cy - size * 0.06); ctx.closePath(); ctx.fill();
+    }
+
+    // Eyes
+    ctx.fillStyle = '#222';
+    ctx.beginPath(); ctx.arc(cx + dir * size * 0.55, cy - size * 0.25, size * 0.12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx + dir * size * 0.59, cy - size * 0.29, size * 0.04, 0, Math.PI * 2); ctx.fill();
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(127,219,255,0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, size * 1.19, size * 0.86, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Lion Cat ─────────────────────────────────────────────────
+
+  _drawLionCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const flash = unit.isKnockedBack;
+    ctx.save();
+
+    // Mane (large golden halo behind head)
+    const maneR = size * 1.25;
+    if (!flash) { ctx.shadowBlur = 12; ctx.shadowColor = '#f5a623'; }
+    const mg = ctx.createRadialGradient(cx, cy - size * 0.1, maneR * 0.3, cx, cy - size * 0.1, maneR);
+    mg.addColorStop(0, '#ffd700'); mg.addColorStop(1, '#b8860b');
+    ctx.fillStyle = flash ? '#aa8800' : mg;
+    ctx.beginPath(); ctx.arc(cx, cy - size * 0.1, maneR, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Mane texture (rays)
+    if (!flash) {
+      ctx.strokeStyle = 'rgba(180,120,0,0.4)'; ctx.lineWidth = 3;
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * maneR * 0.5, cy - size * 0.1 + Math.sin(a) * maneR * 0.5);
+        ctx.lineTo(cx + Math.cos(a) * maneR * 0.9, cy - size * 0.1 + Math.sin(a) * maneR * 0.9);
+        ctx.stroke();
+      }
+    }
+
+    // Body
+    const rw = size * 1.0, rh = size * 0.85;
+    ctx.fillStyle = flash ? '#eee' : '#fff'; ctx.strokeStyle = '#555'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Ears (poking above mane)
+    ctx.fillStyle = flash ? '#ccc' : '#fff'; ctx.strokeStyle = '#555'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.4, cy - rh * 0.72);
+      ctx.lineTo(cx + s * (rw * 0.4 + 16), cy - rh * 0.72 - 20);
+      ctx.lineTo(cx + s * rw * 0.12, cy - rh * 0.88);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Face
+    ctx.fillStyle = '#333';
+    const eyeY = cy - rh * 0.12, er = size * 0.11;
+    ctx.beginPath(); ctx.arc(cx - rw * 0.25, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + rw * 0.25, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    const ny = eyeY + er;
+    for (const ox of [-4, 4, 0]) { ctx.beginPath(); ctx.arc(cx + ox, ny + (ox === 0 ? 5 : 0), 2.5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, ny + 2, rw * 0.18, 0.15, Math.PI - 0.15); ctx.stroke();
+
+    // Paw spikes
+    const spY = cy + rh * 0.88;
+    ctx.fillStyle = flash ? '#eee' : '#fff'; ctx.strokeStyle = '#555'; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 5; i++) {
+      const sx = cx - rw * 0.9 + (rw * 1.8 / 4) * i;
+      ctx.beginPath(); ctx.moveTo(sx - 6, spY); ctx.lineTo(sx, spY + 13); ctx.lineTo(sx + 6, spY); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(255,215,0,0.5)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 5, rh + 5, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Titan Kitty Cat ──────────────────────────────────────────
+
+  _drawTitanKittyCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y;  // feet anchor
+    const flash = unit.isKnockedBack;
+    const body  = flash ? '#ccc' : '#f0f0f0';
+    const dark  = '#444';
+    ctx.save();
+
+    // Legs — thick pillars
+    ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.rect(cx + s * size * 0.1, cy - size * 0.7, size * 0.4, size * 0.7);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Body — wide rectangle
+    const bx = cx - size * 0.85, by = cy - size * 2.1, bw = size * 1.7, bh = size * 1.4;
+    ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8); ctx.fill(); ctx.stroke();
+
+    // Arms
+    ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.rect(cx + s * size * 0.85, cy - size * 2.0, size * 0.42, size * 1.1);
+      ctx.fill(); ctx.stroke();
+      // Paw
+      ctx.beginPath();
+      ctx.ellipse(cx + s * (size * 0.85 + size * 0.21), cy - size * 0.88, size * 0.28, size * 0.22, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Head — big square-ish
+    const hcx = cx, hcy = cy - size * 2.5, hr = size * 0.7;
+    ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(hcx - hr, hcy - hr * 0.9, hr * 2, hr * 1.8, 10); ctx.fill(); ctx.stroke();
+
+    // Ears
+    ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(hcx + s * hr * 0.38, hcy - hr * 0.9);
+      ctx.lineTo(hcx + s * (hr * 0.38 + 18), hcy - hr * 0.9 - 22);
+      ctx.lineTo(hcx + s * hr * 0.72, hcy - hr * 0.9);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Face
+    ctx.fillStyle = '#222';
+    ctx.beginPath(); ctx.arc(hcx - hr * 0.3, hcy - hr * 0.1, size * 0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(hcx + hr * 0.3, hcy - hr * 0.1, size * 0.1, 0, Math.PI * 2); ctx.fill();
+    // Stern mouth
+    ctx.strokeStyle = '#222'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(hcx - hr * 0.28, hcy + hr * 0.25); ctx.lineTo(hcx + hr * 0.28, hcy + hr * 0.25); ctx.stroke();
+
+    // Belly stripe
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.beginPath(); ctx.ellipse(cx, cy - size * 1.4, size * 0.4, size * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Paw spikes on feet
+    ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = 1.8;
+    for (let i = 0; i < 6; i++) {
+      const sx = cx - size * 0.9 + (size * 1.8 / 5) * i;
+      ctx.beginPath(); ctx.moveTo(sx - 6, cy); ctx.lineTo(sx, cy + 14); ctx.lineTo(sx + 6, cy); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(127,219,255,0.4)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(cx - size, cy - size * 3.4, size * 2, size * 3.4, 12); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   // ── Generic emoji unit ────────────────────────────────────────
 
   _drawGenericUnit(unit, size) {
