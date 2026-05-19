@@ -1734,6 +1734,442 @@ class Renderer {
     ctx.restore();
   }
 
+  // ── Shield Cat (Meatshield) ──────────────────────────────────
+
+  _drawShieldCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const rw = size * 1.0, rh = size * 0.85;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    ctx.save();
+
+    // Shield (drawn in front)
+    const sx = cx + dir * rw * 0.55, sy = cy + rh * 0.1;
+    ctx.fillStyle   = flash ? '#aaa' : '#5c7a9e';
+    ctx.strokeStyle = '#222'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - rh * 0.85);
+    ctx.lineTo(sx + dir * rw * 0.55, sy - rh * 0.55);
+    ctx.lineTo(sx + dir * rw * 0.55, sy + rh * 0.45);
+    ctx.lineTo(sx, sy + rh * 0.75);
+    ctx.lineTo(sx - dir * rw * 0.0, sy + rh * 0.75);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Shield emblem
+    ctx.strokeStyle = flash ? '#888' : '#7fb3d3'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx + dir * rw * 0.28, sy - rh * 0.3); ctx.lineTo(sx + dir * rw * 0.28, sy + rh * 0.45); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx + dir * rw * 0.06, sy + rh * 0.08); ctx.lineTo(sx + dir * rw * 0.5, sy + rh * 0.08); ctx.stroke();
+
+    // Ears
+    ctx.fillStyle = flash ? '#ccc' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.45, cy - rh * 0.7);
+      ctx.lineTo(cx + s * (rw * 0.45 + rw * 0.2), cy - rh * 0.7 - rh * 0.36);
+      ctx.lineTo(cx + s * rw * 0.14, cy - rh * 0.84);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    // Body
+    ctx.fillStyle = flash ? '#eee' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Face — determined look
+    ctx.fillStyle = '#222';
+    const eyeY = cy - rh * 0.12, er = size * 0.09;
+    // Slanted eyebrows
+    ctx.lineWidth = 2; ctx.strokeStyle = '#222';
+    ctx.beginPath(); ctx.moveTo(cx - rw * 0.35, eyeY - er * 2.2); ctx.lineTo(cx - rw * 0.14, eyeY - er * 1.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + rw * 0.14, eyeY - er * 1.4); ctx.lineTo(cx + rw * 0.35, eyeY - er * 2.2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx - rw * 0.26, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + rw * 0.26, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx - rw * 0.12, eyeY + er * 2.5); ctx.lineTo(cx + rw * 0.12, eyeY + er * 2.5); ctx.stroke();
+
+    // Paw spikes
+    const sy2 = cy + rh * 0.88;
+    ctx.fillStyle = flash ? '#eee' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 5; i++) {
+      const px = cx - rw * 0.9 + (rw * 1.8 / 4) * i;
+      ctx.beginPath(); ctx.moveTo(px - 6, sy2); ctx.lineTo(px, sy2 + 12); ctx.lineTo(px + 6, sy2); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(127,219,255,0.4)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Ninja Cat (Rusher) ────────────────────────────────────────
+
+  _drawNinjaCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const rw = size * 1.05, rh = size * 0.88;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    const body  = flash ? '#555' : '#1c2833';
+    ctx.save();
+
+    // Speed lines behind body
+    if (!flash) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const ly = cy - rh * 0.5 + i * rh * 0.35;
+        ctx.beginPath(); ctx.moveTo(cx - dir * rw * 1.2, ly); ctx.lineTo(cx - dir * rw * 2.4, ly); ctx.stroke();
+      }
+    }
+
+    // Headband over ears — drawn before body
+    ctx.fillStyle = flash ? '#555' : '#c0392b';
+    ctx.beginPath(); ctx.ellipse(cx, cy - rh * 0.55, rw * 1.05, rh * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Ears (dark)
+    ctx.fillStyle = body; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.45, cy - rh * 0.7);
+      ctx.lineTo(cx + s * (rw * 0.45 + rw * 0.2), cy - rh * 0.7 - rh * 0.36);
+      ctx.lineTo(cx + s * rw * 0.14, cy - rh * 0.84);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Body
+    ctx.fillStyle = body; ctx.strokeStyle = '#000'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Mask covering lower face
+    ctx.fillStyle = flash ? '#444' : '#2c3e50';
+    ctx.beginPath(); ctx.ellipse(cx, cy + rh * 0.1, rw * 0.7, rh * 0.48, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Eyes — glowing white slits
+    ctx.fillStyle = flash ? '#888' : '#fff';
+    ctx.beginPath(); ctx.ellipse(cx - rw * 0.24, cy - rh * 0.12, size * 0.12, size * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + rw * 0.24, cy - rh * 0.12, size * 0.12, size * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Shuriken in forward hand
+    const shrX = cx + dir * rw * 1.1, shrY = cy - rh * 0.05;
+    ctx.fillStyle = flash ? '#888' : '#bdc3c7'; ctx.strokeStyle = '#555'; ctx.lineWidth = 1;
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(shrX, shrY);
+      ctx.lineTo(shrX + Math.cos(a) * size * 0.45, shrY + Math.sin(a) * size * 0.45);
+      ctx.lineTo(shrX + Math.cos(a + 0.5) * size * 0.2, shrY + Math.sin(a + 0.5) * size * 0.2);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Paw spikes
+    const spY = cy + rh * 0.88;
+    ctx.fillStyle = body; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 5; i++) {
+      const px = cx - rw * 0.9 + (rw * 1.8 / 4) * i;
+      ctx.beginPath(); ctx.moveTo(px - 5, spY); ctx.lineTo(px, spY + 12); ctx.lineTo(px + 5, spY); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(200,0,0,0.4)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Dragon Cat ───────────────────────────────────────────────
+
+  _drawDragonCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const rw = size * 1.1, rh = size * 0.9;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    ctx.save();
+
+    if (!flash) { ctx.shadowBlur = 10; ctx.shadowColor = '#ff4400'; }
+
+    // Wings (behind body)
+    ctx.fillStyle = flash ? '#884444' : '#c62828';
+    ctx.strokeStyle = '#7b0000'; ctx.lineWidth = 1.5;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.6, cy - rh * 0.3);
+      ctx.bezierCurveTo(cx + s * rw * 1.8, cy - rh * 1.2, cx + s * rw * 2.0, cy + rh * 0.2, cx + s * rw * 0.8, cy + rh * 0.3);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Wing ribs
+      ctx.strokeStyle = '#7b0000'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx + s * rw * 0.65, cy - rh * 0.25); ctx.lineTo(cx + s * rw * 1.5, cy - rh * 0.7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + s * rw * 0.7, cy);              ctx.lineTo(cx + s * rw * 1.6, cy - rh * 0.1); ctx.stroke();
+      ctx.strokeStyle = '#222';
+    }
+    ctx.shadowBlur = 0;
+
+    // Horns
+    ctx.fillStyle = flash ? '#888' : '#ff6f00'; ctx.strokeStyle = '#444'; ctx.lineWidth = 1.5;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.28, cy - rh * 0.8);
+      ctx.lineTo(cx + s * rw * 0.42, cy - rh * 1.25);
+      ctx.lineTo(cx + s * rw * 0.5,  cy - rh * 0.82);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Body
+    ctx.fillStyle = flash ? '#aa4444' : '#e53935'; ctx.strokeStyle = '#7b0000'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Belly scales
+    ctx.fillStyle = flash ? '#cc6666' : '#ff7043';
+    ctx.beginPath(); ctx.ellipse(cx, cy + rh * 0.15, rw * 0.52, rh * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Eyes — reptilian vertical slits
+    ctx.fillStyle = flash ? '#aa0' : '#ffd700';
+    ctx.beginPath(); ctx.ellipse(cx - rw * 0.26, cy - rh * 0.12, size * 0.13, size * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + rw * 0.26, cy - rh * 0.12, size * 0.13, size * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(cx - rw * 0.26, cy - rh * 0.12, size * 0.04, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + rw * 0.26, cy - rh * 0.12, size * 0.04, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Fangs
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#aaa'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx + dir * rw * 0.18, cy + rh * 0.2); ctx.lineTo(cx + dir * rw * 0.28, cy + rh * 0.42); ctx.lineTo(cx + dir * rw * 0.1, cy + rh * 0.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + dir * rw * 0.34, cy + rh * 0.18); ctx.lineTo(cx + dir * rw * 0.44, cy + rh * 0.38); ctx.lineTo(cx + dir * rw * 0.28, cy + rh * 0.18); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Paw spikes
+    const spY = cy + rh * 0.9;
+    ctx.fillStyle = flash ? '#aa4444' : '#e53935'; ctx.strokeStyle = '#7b0000'; ctx.lineWidth = 1.8;
+    for (let i = 0; i < 5; i++) {
+      const px = cx - rw * 0.9 + (rw * 1.8 / 4) * i;
+      ctx.beginPath(); ctx.moveTo(px - 6, spY); ctx.lineTo(px, spY + 14); ctx.lineTo(px + 6, spY); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.shadowBlur = 8; ctx.shadowColor = '#ff4400';
+      ctx.strokeStyle = 'rgba(255,68,0,0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+  }
+
+  // ── Valkyrie Cat (Sniper / Angel) ─────────────────────────────
+
+  _drawValkyrieCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const rw = size * 1.0, rh = size * 0.86;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    ctx.save();
+
+    if (!flash) { ctx.shadowBlur = 14; ctx.shadowColor = '#fff9c4'; }
+
+    // Halo
+    ctx.strokeStyle = flash ? '#aaa' : '#ffd700'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(cx, cy - rh * 1.08, rw * 0.44, rh * 0.12, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Wings
+    ctx.fillStyle = flash ? '#ddd' : '#fffde7'; ctx.strokeStyle = '#bca040'; ctx.lineWidth = 1.5;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.5, cy - rh * 0.5);
+      ctx.bezierCurveTo(cx + s * rw * 1.9, cy - rh * 1.1, cx + s * rw * 2.1, cy + rh * 0.3, cx + s * rw * 0.7, cy + rh * 0.2);
+      ctx.quadraticCurveTo(cx + s * rw * 0.9, cy - rh * 0.1, cx + s * rw * 0.5, cy - rh * 0.5);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Feather lines
+      ctx.strokeStyle = '#bca040'; ctx.lineWidth = 1;
+      for (let f = 0; f < 3; f++) {
+        const fx = cx + s * (rw * 0.8 + f * rw * 0.3), fy = cy - rh * 0.4 + f * rh * 0.25;
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + s * rw * 0.4, fy - rh * 0.22); ctx.stroke();
+      }
+    }
+    ctx.shadowBlur = 0;
+
+    // Spear
+    const spX = cx + dir * rw * 0.6;
+    ctx.strokeStyle = '#bca040'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(spX, cy + rh * 0.8); ctx.lineTo(spX + dir * rw * 0.3, cy - rh * 1.5); ctx.stroke();
+    ctx.fillStyle = flash ? '#ccc' : '#ffd700'; ctx.strokeStyle = '#8a6800'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(spX + dir * rw * 0.3, cy - rh * 1.5);
+    ctx.lineTo(spX + dir * rw * 0.48, cy - rh * 1.15);
+    ctx.lineTo(spX + dir * rw * 0.24, cy - rh * 1.1);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.lineCap = 'butt';
+
+    // Ears
+    ctx.fillStyle = flash ? '#ddd' : '#fffde7'; ctx.strokeStyle = '#888'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.42, cy - rh * 0.72);
+      ctx.lineTo(cx + s * (rw * 0.42 + rw * 0.2), cy - rh * 0.72 - rh * 0.34);
+      ctx.lineTo(cx + s * rw * 0.14, cy - rh * 0.86);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Body
+    ctx.fillStyle = flash ? '#ddd' : '#fffde7'; ctx.strokeStyle = '#aaa'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Face — serene
+    ctx.fillStyle = '#555';
+    const eyeY = cy - rh * 0.12, er = size * 0.09;
+    ctx.beginPath(); ctx.arc(cx - rw * 0.25, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + rw * 0.25, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#555'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(cx, eyeY + er * 1.8, rw * 0.16, 0.2, Math.PI - 0.2); ctx.stroke();
+
+    // Paw spikes (golden)
+    const spkY = cy + rh * 0.88;
+    ctx.fillStyle = flash ? '#ddd' : '#fffde7'; ctx.strokeStyle = '#aaa'; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 5; i++) {
+      const px = cx - rw * 0.9 + (rw * 1.8 / 4) * i;
+      ctx.beginPath(); ctx.moveTo(px - 6, spkY); ctx.lineTo(px, spkY + 12); ctx.lineTo(px + 6, spkY); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.shadowBlur = 10; ctx.shadowColor = '#ffd700';
+      ctx.strokeStyle = 'rgba(255,215,0,0.4)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 5, rh + 5, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+  }
+
+  // ── Bomber Cat (Kamikaze Nuker) ───────────────────────────────
+
+  _drawBomberCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, cy = unit.y - size;
+    const rw = size * 1.1, rh = size * 0.9;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    ctx.save();
+
+    // Ears
+    ctx.fillStyle = flash ? '#cc6622' : '#ff6f00'; ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.45, cy - rh * 0.7);
+      ctx.lineTo(cx + s * (rw * 0.45 + rw * 0.2), cy - rh * 0.7 - rh * 0.36);
+      ctx.lineTo(cx + s * rw * 0.14, cy - rh * 0.84);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Body — orange
+    const bodyGrad = ctx.createRadialGradient(cx - rw * 0.2, cy - rh * 0.2, 4, cx, cy, rw);
+    bodyGrad.addColorStop(0, flash ? '#dd7733' : '#ff8f00');
+    bodyGrad.addColorStop(1, flash ? '#aa4400' : '#e65100');
+    ctx.fillStyle = flash ? '#cc6622' : bodyGrad; ctx.strokeStyle = '#333'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Bomb held out front
+    const bx = cx + dir * rw * 1.1, by = cy + rh * 0.05;
+    // Bomb body
+    ctx.fillStyle = flash ? '#555' : '#1a1a1a'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(bx, by, size * 0.32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Shine
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    ctx.beginPath(); ctx.arc(bx - size * 0.1, by - size * 0.1, size * 0.1, 0, Math.PI * 2); ctx.fill();
+    // Fuse
+    ctx.strokeStyle = '#8B4513'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(bx, by - size * 0.32); ctx.quadraticCurveTo(bx + dir * 10, by - size * 0.52, bx + dir * 5, by - size * 0.68); ctx.stroke();
+    // Spark
+    if (!flash) {
+      ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 2;
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(bx + dir * 5, by - size * 0.68);
+        ctx.lineTo(bx + dir * 5 + Math.cos(a) * 8, by - size * 0.68 + Math.sin(a) * 8);
+        ctx.stroke();
+      }
+    }
+    ctx.lineCap = 'butt';
+
+    // Eyes — maniacal
+    ctx.fillStyle = '#222';
+    ctx.beginPath(); ctx.arc(cx - rw * 0.26, cy - rh * 0.12, size * 0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + rw * 0.26, cy - rh * 0.12, size * 0.1, 0, Math.PI * 2); ctx.fill();
+    // Mad grin
+    ctx.strokeStyle = '#222'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy + rh * 0.08, rw * 0.28, 0, Math.PI); ctx.stroke();
+
+    // Paw spikes
+    const spY = cy + rh * 0.88;
+    ctx.fillStyle = flash ? '#cc6622' : '#ff8f00'; ctx.strokeStyle = '#333'; ctx.lineWidth = 1.8;
+    for (let i = 0; i < 5; i++) {
+      const px = cx - rw * 0.9 + (rw * 1.8 / 4) * i;
+      ctx.beginPath(); ctx.moveTo(px - 6, spY); ctx.lineTo(px, spY + 13); ctx.lineTo(px + 6, spY); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(255,87,0,0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── Crazy Legs Cat (Rusher) ───────────────────────────────────
+
+  _drawCrazyLegsCat(unit, size) {
+    const { ctx } = this;
+    const cx = unit.x, groundY = unit.y;
+    const flash = unit.isKnockedBack;
+    const dir   = unit.side === 'player' ? 1 : -1;
+    ctx.save();
+
+    // Very long thin legs
+    const legTopY  = groundY - size * 2.0;
+    const legBotY  = groundY;
+    ctx.strokeStyle = flash ? '#bbb' : '#f9a825'; ctx.lineWidth = size * 0.18; ctx.lineCap = 'round';
+    // Back leg
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.18, legTopY); ctx.lineTo(cx - size * 0.28, legBotY); ctx.stroke();
+    // Front leg
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.18, legTopY); ctx.lineTo(cx + size * 0.28, legBotY); ctx.stroke();
+    // Feet
+    ctx.lineWidth = size * 0.14;
+    ctx.beginPath(); ctx.moveTo(cx - size * 0.28, groundY); ctx.lineTo(cx - size * 0.55, groundY - size * 0.08); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + size * 0.28, groundY); ctx.lineTo(cx + size * 0.55, groundY - size * 0.08); ctx.stroke();
+    ctx.lineCap = 'butt';
+
+    // Small round body at the top
+    const cy = legTopY - size * 0.6;
+    const rw = size * 0.8, rh = size * 0.72;
+
+    // Ears
+    ctx.fillStyle = flash ? '#ccc' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 1.8;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rw * 0.42, cy - rh * 0.68);
+      ctx.lineTo(cx + s * (rw * 0.42 + rw * 0.2), cy - rh * 0.68 - rh * 0.35);
+      ctx.lineTo(cx + s * rw * 0.12, cy - rh * 0.82);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    ctx.fillStyle = flash ? '#eee' : '#fff'; ctx.strokeStyle = '#333'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Excited face
+    ctx.fillStyle = '#222';
+    const er = size * 0.09, eyeY = cy - rh * 0.1;
+    ctx.beginPath(); ctx.arc(cx - rw * 0.26, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + rw * 0.26, eyeY, er, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#222'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(cx, eyeY + er * 2, rw * 0.2, 0, Math.PI); ctx.stroke();
+    // Nose dots
+    const ny = eyeY + er;
+    for (const ox of [-3.5, 3.5, 0]) { ctx.beginPath(); ctx.arc(cx + ox, ny + (ox === 0 ? 4.5 : 0), 2.2, 0, Math.PI * 2); ctx.fill(); }
+
+    if (unit.side === 'player' && !flash) {
+      ctx.strokeStyle = 'rgba(249,168,37,0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw + 4, rh + 4, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   // ── Generic emoji unit ────────────────────────────────────────
 
   _drawGenericUnit(unit, size) {

@@ -43,6 +43,13 @@ const CAT_TYPES = [
   { id: 'fish',       name: 'Fish Cat',     icon: '🐟', cost: 25, cooldown: 2.5, hp: 95,  speed: 38,  damage: 24, range: 190, attackType: 'laser', color: '#4488cc', drawFn: 'fishCat',       marketPrice: 170 },
   { id: 'lion',       name: 'Lion Cat',     icon: '🦁', cost: 38, cooldown: 3.5, hp: 280, speed: 38,  damage: 48, range: 0,   attackType: 'melee', color: '#d4a020', drawFn: 'lionCat',       marketPrice: 350 },
   { id: 'titankitty', name: 'Titan Kitty',  icon: '🗼', cost: 48, cooldown: 6.5, hp: 700, speed: 14,  damage: 80, range: 0,   attackType: 'melee', color: '#888888', drawFn: 'titanKittyCat', isBig: true, marketPrice: 500 },
+  // ── Role cats (from tier list) ──
+  { id: 'shield',    name: 'Shield Cat',   icon: '🛡️', cost: 5,  cooldown: 0.9, hp: 150, speed: 28,  damage: 4,  range: 0,   attackType: 'melee', color: '#90a4ae', drawFn: 'shieldCat',   marketPrice: 80  },
+  { id: 'ninja',     name: 'Ninja Cat',    icon: '🥷', cost: 18, cooldown: 1.5, hp: 65,  speed: 155, damage: 25, range: 0,   attackType: 'melee', color: '#263238', drawFn: 'ninjaCat',    marketPrice: 190 },
+  { id: 'dragon2',   name: 'Dragon Cat',   icon: '🔥', cost: 32, cooldown: 3.0, hp: 170, speed: 44,  damage: 44, range: 0,   attackType: 'melee', color: '#d32f2f', drawFn: 'dragonCat',   marketPrice: 240 },
+  { id: 'valkyrie',  name: 'Valkyrie Cat', icon: '👼', cost: 42, cooldown: 5.0, hp: 200, speed: 38,  damage: 70, range: 260, attackType: 'laser', color: '#fff9c4', drawFn: 'valkyrieCat', marketPrice: 420 },
+  { id: 'bomber',    name: 'Bomber Cat',   icon: '💣', cost: 48, cooldown: 9.0, hp: 55,  speed: 55,  damage: 220,range: 160, attackType: 'laser', color: '#e65100', drawFn: 'bomberCat',   marketPrice: 500 },
+  { id: 'crazylegs', name: 'Crazy Legs',   icon: '🦵', cost: 20, cooldown: 2.0, hp: 80,  speed: 90,  damage: 30, range: 0,   attackType: 'melee', color: '#f9a825', drawFn: 'crazyLegsCat',marketPrice: 210 },
 ];
 
 const ENEMY_TYPES = [
