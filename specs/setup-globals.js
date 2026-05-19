@@ -9,6 +9,24 @@ const { Effect } = require('../src/core/Effect');
 global.Unit   = Unit;
 global.Effect = Effect;
 
+// PlayerProfile needs localStorage / sessionStorage / CustomEvent — mock them all
+const _makeStorage = () => {
+  let store = {};
+  return {
+    getItem:    (k)    => store[k] ?? null,
+    setItem:    (k, v) => { store[k] = String(v); },
+    removeItem: (k)    => { delete store[k]; },
+    clear:      ()     => { store = {}; },
+  };
+};
+global.localStorage   = _makeStorage();
+global.sessionStorage = _makeStorage();
+global.CustomEvent    = class CustomEvent { constructor(name) { this.type = name; } };
+global.window         = { dispatchEvent: () => {} };
+
+const { PlayerProfile } = require('../src/core/PlayerProfile');
+global.PlayerProfile = PlayerProfile;
+
 // Systems needed by other systems
 const { EnergySystem }   = require('../src/systems/EnergySystem');
 const { MovementSystem } = require('../src/systems/MovementSystem');

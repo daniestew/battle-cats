@@ -21,7 +21,7 @@ class Unit {
 
   get isAlive()       { return this.hp > 0; }
   get isKnockedBack() { return this.knockTimer > 0; }
-  get isBig()         { return ['brute', 'titan', 'tank'].includes(this.type.id); }
+  get isBig()         { return !!(this.type.isBig || ['brute', 'titan', 'tank'].includes(this.type.id)); }
   get isRanged()      { return this.type.attackType === 'laser'; }
   get usesHammer()    { return this.type.attackType === 'hammer'; }
   get attackRange()   { return this.type.range > 0 ? this.type.range : GAME_CONSTANTS.MELEE_RANGE; }

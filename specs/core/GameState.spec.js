@@ -5,7 +5,7 @@ const { createGameState, checkWinCondition } = require('../../src/core/GameState
 // ── createGameState ───────────────────────────────────────────
 
 describe('createGameState', () => {
-  test.each(['easy', 'medium', 'hard'])('creates valid state for difficulty: %s', (diff) => {
+  test.each(['easy', 'medium', 'hard', 'extreme', 'noder', 'survival'])('creates valid state for difficulty: %s', (diff) => {
     const state = createGameState('Alicante', diff);
     expect(state.level).toBe('Alicante');
     expect(state.difficulty).toBe(diff);
@@ -80,11 +80,11 @@ describe('checkWinCondition', () => {
     expect(checkWinCondition(state)).toBe('enemy');
   });
 
-  test('enemy win takes priority over simultaneous player win', () => {
+  test('enemy base checked first when both bases reach 0 simultaneously', () => {
     const state = makeState();
     state.playerBaseHp = 0;
     state.enemyBaseHp  = 0;
-    // Player base is checked first — it returns 'enemy'
+    // enemyBaseHp is checked first in checkWinCondition → returns 'player'
     expect(checkWinCondition(state)).toBe('player');
   });
 });

@@ -84,11 +84,16 @@ describe('Unit — computed properties', () => {
     expect(makeUnit({ type: basicType }).usesHammer).toBe(false);
   });
 
-  test('isBig is true for tank, brute, titan', () => {
+  test('isBig is true for tank, brute, titan (hardcoded ids)', () => {
     expect(makeUnit({ type: tankType }).isBig).toBe(true);
     expect(makeUnit({ side: 'enemy', type: bruteType }).isBig).toBe(true);
     expect(makeUnit({ side: 'enemy', type: titanType }).isBig).toBe(true);
     expect(makeUnit({ type: basicType }).isBig).toBe(false);
+  });
+
+  test('isBig is true when cat type has isBig: true in config', () => {
+    const titanKitty = CAT_TYPES.find(c => c.id === 'titankitty');
+    expect(makeUnit({ type: titanKitty }).isBig).toBe(true);
   });
 
   test('attackRange returns type.range for ranged units', () => {
